@@ -1,0 +1,5 @@
+allowBuilds:
+  secp256k1: set this to true or false
+  sharp: set this to true or false
+onlyBuiltDependencies:
+  - secp256k1
