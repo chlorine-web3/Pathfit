@@ -1,6 +1,24 @@
 import ConnectFlow from "@/components/ConnectFlow";
 import RoleCharacter from "@/components/RoleCharacter";
 
+const STEPS = [
+  {
+    n: "01",
+    title: "Connect once",
+    desc: "One button below links your LinkedIn profile through Vana Connect. We read your headline and about section — nothing else, and nothing you haven't already published. About a minute.",
+  },
+  {
+    n: "02",
+    title: "We read the profile",
+    desc: "Your headline and about text are matched against the language real job postings use for a set of common roles — not a guess, a keyword-grounded comparison.",
+  },
+  {
+    n: "03",
+    title: "You get the result",
+    desc: "The best-matching role, why it matched, and a couple of others worth considering — on its own page, not mixed in with the marketing.",
+  },
+];
+
 export default function Home() {
   return (
     <>
@@ -8,6 +26,7 @@ export default function Home() {
         <span className="nav-brand">Pathfit</span>
         <a href="#explanation">Explanation</a>
         <a href="#read">Example result</a>
+        <a href="#how">How it works</a>
         <a href="#connect">Connect</a>
       </nav>
 
@@ -38,23 +57,6 @@ export default function Home() {
             profile says and what a role actually asks for, and it tells you
             the result plainly, whether that result is flattering or not.
           </p>
-          <p>
-            The reason this matters is simple: your profile is the thing
-            recruiters, hiring managers, and tools like this one actually see.
-            Not your potential, not what you privately know you can do — the
-            words you have written down. If your headline says one thing and
-            the role you want asks for another, that gap is real, and it will
-            show up here before it shows up in a rejection. A weak or
-            mismatched result is not a verdict on you as a person; it is
-            information about your profile as currently written, and it is
-            far cheaper to fix here than to find out after forty
-            applications.
-          </p>
-          <p>
-            So take the result for what it is: a plain, honest read of the
-            distance between your profile and the role you are aiming for —
-            nothing dressed up, nothing oversold.
-          </p>
         </section>
 
         <section id="read" aria-label="Example result">
@@ -81,6 +83,19 @@ export default function Home() {
               <li>Business Analyst</li>
               <li>Customer Support</li>
             </ul>
+          </div>
+        </section>
+
+        <section className="steps-section" id="how">
+          <span className="kicker">How it works</span>
+          <div className="steps">
+            {STEPS.map((step) => (
+              <div key={step.n} className="step">
+                <div className="n">{step.n}</div>
+                <h3>{step.title}</h3>
+                <p>{step.desc}</p>
+              </div>
+            ))}
           </div>
         </section>
 
