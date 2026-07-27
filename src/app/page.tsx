@@ -43,6 +43,19 @@ export default function Home() {
           </p>
         </section>
 
+        <section className="steps-section" id="how">
+          <span className="kicker">How the read is made</span>
+          <div className="steps">
+            {STEPS.map((step) => (
+              <div key={step.n} className="step">
+                <div className="n">{step.n}</div>
+                <h3>{step.title}</h3>
+                <p>{step.desc}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
         <section id="read" aria-label="Example result">
           <div className="readout">
             <div className="role-row">
@@ -67,19 +80,6 @@ export default function Home() {
               <li>Business Analyst</li>
               <li>Customer Support</li>
             </ul>
-          </div>
-        </section>
-
-        <section className="steps-section" id="how">
-          <span className="kicker">How the read is made</span>
-          <div className="steps">
-            {STEPS.map((step) => (
-              <div key={step.n} className="step">
-                <div className="n">{step.n}</div>
-                <h3>{step.title}</h3>
-                <p>{step.desc}</p>
-              </div>
-            ))}
           </div>
         </section>
 
