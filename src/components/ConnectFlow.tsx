@@ -2,11 +2,15 @@
 
 // useDirectVanaConnect() drives the two-tab Data Portability flow: it opens a
 // tab for the user to approve on Vana, polls for approval, then reads the
-// approved data from the app's own backend routes (/api/vana/*).
+// approved data from the app's own backend routes (/api/vana/*). Once done,
+// the result is handed off to the dedicated /result page instead of being
+// rendered inline here.
 
-import { useMemo } from "react";
+import { useEffect } from "react";
+import { useRouter } from "next/navigation";
 import { useDirectVanaConnect } from "@opendatalabs/vana-sdk/react";
 import {
+  FIT_RESULT_KEY,
   analyzeFit,
   extractLinkedInExperiences,
   extractLinkedInProfile,
@@ -22,6 +26,7 @@ async function fetchJson(input: string, init?: RequestInit) {
 }
 
 export default function ConnectFlow() {
+  const router = useRouter();
   const connect = useDirectVanaConnect({
     createRequest: () => fetchJson("/api/vana/request", { method: "POST" }),
     getStatus: (requestId) =>
@@ -32,19 +37,21 @@ export default function ConnectFlow() {
 
   const { state } = connect;
 
-  const analysis = useMemo(() => {
-    if (state.type !== "done") return null;
+  useEffect(() => {
+    if (state.type !== "done") return;
     const profile = extractLinkedInProfile(state.result.data);
     const experiences = extractLinkedInExperiences(state.result.data);
-    return analyzeFit(profile, experiences);
-  }, [state]);
+    const analysis = analyzeFit(profile, experiences);
+    sessionStorage.setItem(FIT_RESULT_KEY, JSON.stringify({ analysis }));
+    router.push("/result");
+  }, [state, router]);
 
   const statusLabel: Record<typeof state.type, string> = {
     idle: "Idle",
     creating: "Creating request...",
     awaiting_approval: "Waiting for approval",
     reading: "Reading data...",
-    done: "Done",
+    done: "Redirecting...",
     error: "Error",
   };
 
@@ -111,36 +118,6 @@ export default function ConnectFlow() {
           <p className="text-error" style={{ margin: 0 }}>
             {state.error.message}
           </p>
-        </div>
-      )}
-
-      {analysis && (
-        <div className="card card-approved">
-          <div className="label">Your fit analysis</div>
-          <p style={{ margin: "0 0 16px", fontSize: 14, lineHeight: 1.6 }}>
-            {analysis.summary}
-          </p>
-
-          {analysis.recommendations.length > 0 ? (
-            <>
-              <div className="label">Recommended roles</div>
-              <ul style={{ margin: 0, paddingLeft: 18 }}>
-                {analysis.recommendations.map((rec) => (
-                  <li key={rec.role} style={{ marginBottom: 8, fontSize: 14 }}>
-                    <strong>{rec.role}</strong>
-                    <br />
-                    <span className="footnote" style={{ marginTop: 0 }}>
-                      {rec.reason}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </>
-          ) : (
-            <p className="footnote" style={{ marginTop: 0 }}>
-              Not enough profile/experience detail to recommend specific roles yet.
-            </p>
-          )}
         </div>
       )}
     </div>

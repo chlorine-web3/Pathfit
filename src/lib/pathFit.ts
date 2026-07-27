@@ -103,44 +103,78 @@ export function analyzeFit(
   };
 }
 
-// readApprovedData() returns { scope, data }; when multiple scopes are
-// granted together the payload may nest each scope's data under its own key,
-// or hand back a single scope's shape directly, so both are checked.
-export function extractLinkedInProfile(payload: unknown): LinkedInProfile | null {
-  if (!payload || typeof payload !== "object") return null;
+// The exact shape readApprovedData() hands back for a multi-scope grant
+// isn't fixed (varies by nesting/key naming), so instead of checking a
+// couple of guessed paths, walk the whole payload tree and pick out
+// whichever object/array actually looks like a profile or experience list.
+function findDeep<T>(
+  payload: unknown,
+  matches: (value: Record<string, unknown>) => boolean,
+  seen: Set<unknown> = new Set(),
+): T | null {
+  if (!payload || typeof payload !== "object" || seen.has(payload)) return null;
+  seen.add(payload);
+
+  if (Array.isArray(payload)) {
+    for (const item of payload) {
+      const found = findDeep<T>(item, matches, seen);
+      if (found) return found;
+    }
+    return null;
+  }
+
   const record = payload as Record<string, unknown>;
+  if (matches(record)) return record as T;
 
-  if (typeof record.fullName === "string" || typeof record.headline === "string") {
-    return record as LinkedInProfile;
+  for (const value of Object.values(record)) {
+    const found = findDeep<T>(value, matches, seen);
+    if (found) return found;
   }
-
-  if (record["linkedin.profile"] && typeof record["linkedin.profile"] === "object") {
-    return record["linkedin.profile"] as LinkedInProfile;
-  }
-
-  if (record.data && typeof record.data === "object") {
-    return extractLinkedInProfile(record.data);
-  }
-
   return null;
 }
 
-export function extractLinkedInExperiences(payload: unknown): LinkedInExperience[] {
-  if (!payload || typeof payload !== "object") return [];
-  const record = payload as Record<string, unknown>;
+function findArrayDeep<T>(
+  payload: unknown,
+  itemMatches: (item: Record<string, unknown>) => boolean,
+  seen: Set<unknown> = new Set(),
+): T[] | null {
+  if (!payload || typeof payload !== "object" || seen.has(payload)) return null;
+  seen.add(payload);
 
-  if (Array.isArray(record.experiences)) {
-    return record.experiences as LinkedInExperience[];
+  if (Array.isArray(payload)) {
+    if (
+      payload.length > 0 &&
+      payload.every((item) => item && typeof item === "object" && itemMatches(item as Record<string, unknown>))
+    ) {
+      return payload as T[];
+    }
+    for (const item of payload) {
+      const found = findArrayDeep<T>(item, itemMatches, seen);
+      if (found) return found;
+    }
+    return null;
   }
 
-  const nestedScope = record["linkedin.experience"];
-  if (nestedScope && typeof nestedScope === "object") {
-    return extractLinkedInExperiences(nestedScope);
+  for (const value of Object.values(payload as Record<string, unknown>)) {
+    const found = findArrayDeep<T>(value, itemMatches, seen);
+    if (found) return found;
   }
-
-  if (record.data && typeof record.data === "object") {
-    return extractLinkedInExperiences(record.data);
-  }
-
-  return [];
+  return null;
 }
+
+export function extractLinkedInProfile(payload: unknown): LinkedInProfile | null {
+  return findDeep<LinkedInProfile>(
+    payload,
+    (record) => typeof record.fullName === "string" || typeof record.headline === "string",
+  );
+}
+
+export function extractLinkedInExperiences(payload: unknown): LinkedInExperience[] {
+  const found = findArrayDeep<LinkedInExperience>(
+    payload,
+    (item) => typeof item.jobTitle === "string" || typeof item.companyName === "string",
+  );
+  return found ?? [];
+}
+
+export const FIT_RESULT_KEY = "path-fit:result";
