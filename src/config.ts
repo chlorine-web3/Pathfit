@@ -33,8 +33,11 @@ if (!/^0x[0-9a-fA-F]{64}$/.test(privateKey)) {
 
 export const appUrlConfig = appUrl;
 
+// This app's Builder is registered on the Moksha testnet ("Network: Testnet"
+// in the account dashboard). env stays "production" (the public app.vana.org
+// frontend/API) — only the chain differs via `network`.
 export const controller = createDirectDataController({
-  network: "mainnet",
+  network: "moksha",
   appPrivateKey: privateKey,
   app: {
     id: "path-fit",
