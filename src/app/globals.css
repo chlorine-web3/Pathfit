@@ -173,18 +173,32 @@ h1, h2, h3, h4 {
 /* ── explanation (long-form, honest, no hype) ── */
 .explanation-section {
   padding: calc(2.5 * var(--leading)) 0;
-  max-width: var(--measure);
 }
 
-.explanation-section p {
+.explanation-row {
+  display: flex;
+  align-items: flex-start;
+  gap: calc(1.5 * var(--leading));
+}
+
+.explanation-row p {
+  flex: 1;
+  min-width: 0;
+  max-width: var(--measure);
   font-size: 16px;
   line-height: var(--leading);
   color: var(--color-muted);
-  margin-top: var(--half);
 }
 
-.explanation-section p:first-of-type {
-  margin-top: 0;
+.explanation-row svg {
+  flex: none;
+  color: var(--color-accent);
+}
+
+@media (max-width: 640px) {
+  .explanation-row {
+    flex-direction: column-reverse;
+  }
 }
 
 /* ── numbered steps ── */
