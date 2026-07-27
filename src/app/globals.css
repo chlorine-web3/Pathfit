@@ -172,7 +172,7 @@ h1, h2, h3, h4 {
 
 /* ── explanation (long-form, honest, no hype) ── */
 .explanation-section {
-  padding: calc(2.5 * var(--leading)) 0;
+  padding: calc(4 * var(--leading)) 0 calc(2.5 * var(--leading));
 }
 
 .explanation-row {

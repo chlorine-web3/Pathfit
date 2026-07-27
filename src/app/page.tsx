@@ -59,7 +59,7 @@ export default function Home() {
               profile says and what a role actually asks for, and it tells you
               the result plainly, whether that result is flattering or not.
             </p>
-            <JobBoardIcon />
+            <JobBoardIcon size={160} />
           </div>
         </section>
 
