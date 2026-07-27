@@ -28,7 +28,7 @@ export default function ResultPage() {
 
   return (
     <main style={{ maxWidth: 640, padding: "64px 24px", margin: "0 auto" }}>
-      <div className="badge">PathFIt</div>
+      <div className="badge">PATHFIT</div>
       <h1 className="headline" style={{ fontSize: "clamp(28px, 4.5vw, 44px)" }}>
         Your fit analysis
       </h1>

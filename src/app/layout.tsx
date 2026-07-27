@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
-import Decor from "@/components/Decor";
 import "./globals.css";
 
 const headingFont = Inter({
@@ -22,10 +21,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className={headingFont.variable}>
-      <body>
-        <Decor />
-        {children}
-      </body>
+      <body>{children}</body>
     </html>
   );
 }

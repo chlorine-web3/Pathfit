@@ -49,51 +49,51 @@ export default function ConnectFlow() {
     error: "Error",
   };
 
+  const isBusy =
+    state.type === "creating" ||
+    state.type === "awaiting_approval" ||
+    state.type === "reading" ||
+    state.type === "done";
+
   return (
     <div>
-      <div style={{ marginBottom: 12 }}>
-        <div style={{ marginBottom: 16 }}>
-          <div className="field-row">
-            <span className="label">Status</span>
-            <span
-              className={`mono ${state.type === "error" ? "status-error" : state.type === "awaiting_approval" ? "status-waiting" : "status-default"}`}
-            >
-              {statusLabel[state.type]}
-            </span>
-          </div>
-        </div>
+      <div className="field-row">
+        <span className="label" style={{ marginBottom: 0 }}>Status</span>
+        <span
+          className={`mono ${state.type === "error" ? "status-error" : state.type === "awaiting_approval" ? "status-waiting" : "status-default"}`}
+          style={{ textTransform: "uppercase", fontWeight: 700 }}
+        >
+          {statusLabel[state.type]}
+        </span>
+      </div>
 
-        {state.type === "awaiting_approval" && state.popupBlocked && (
-          <a
-            href={state.request.approvalUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn-primary"
-            style={{
-              display: "inline-block",
-              boxSizing: "border-box",
-              fontSize: 13,
-              textDecoration: "none",
-              textAlign: "center",
-              width: "100%",
-              marginBottom: 12,
-            }}
-          >
-            Open approval (popup blocked)
-          </a>
-        )}
+      <hr className="divider-line-soft" />
 
+      {state.type === "awaiting_approval" && state.popupBlocked && (
+        <a
+          href={state.request.approvalUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="btn-primary"
+          style={{
+            display: "inline-block",
+            boxSizing: "border-box",
+            fontSize: 13,
+            textDecoration: "none",
+            textAlign: "center",
+            marginBottom: 16,
+          }}
+        >
+          Open approval (popup blocked)
+        </a>
+      )}
+
+      <div style={{ display: "flex", alignItems: "center", gap: 20, flexWrap: "wrap" }}>
         <button
           type="button"
           onClick={() => connect.start()}
-          disabled={
-            state.type === "creating" ||
-            state.type === "awaiting_approval" ||
-            state.type === "reading" ||
-            state.type === "done"
-          }
+          disabled={isBusy}
           className="btn-primary"
-          style={{ width: "100%" }}
         >
           {state.type === "creating" ? (
             <>
@@ -102,13 +102,19 @@ export default function ConnectFlow() {
           ) : state.type === "error" ? (
             "Retry"
           ) : (
-            "Connect LinkedIn"
+            "Connect LinkedIn →"
           )}
         </button>
+
+        <p className="footnote" style={{ margin: 0 }}>
+          Saved on your own server.
+          <br />
+          Never stored by this app.
+        </p>
       </div>
 
       {state.type === "error" && (
-        <div className="card card-error">
+        <div className="card card-error" style={{ marginTop: 16 }}>
           <p className="text-error" style={{ margin: 0 }}>
             {state.error.message}
           </p>
