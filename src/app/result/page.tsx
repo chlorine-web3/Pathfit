@@ -8,16 +8,18 @@ import { FIT_RESULT_KEY, type FitAnalysis } from "@/lib/pathFit";
 export default function ResultPage() {
   const router = useRouter();
   const [analysis, setAnalysis] = useState<FitAnalysis | null>(null);
+  const [raw, setRaw] = useState<unknown>(null);
 
   useEffect(() => {
-    const raw = sessionStorage.getItem(FIT_RESULT_KEY);
-    if (!raw) {
+    const stored = sessionStorage.getItem(FIT_RESULT_KEY);
+    if (!stored) {
       router.replace("/");
       return;
     }
     try {
-      const parsed = JSON.parse(raw) as { analysis: FitAnalysis };
+      const parsed = JSON.parse(stored) as { analysis: FitAnalysis; raw?: unknown };
       setAnalysis(parsed.analysis);
+      setRaw(parsed.raw ?? null);
     } catch {
       router.replace("/");
     }
@@ -62,6 +64,17 @@ export default function ResultPage() {
       <Link href="/" className="btn-ghost" style={{ display: "inline-block", textDecoration: "none", marginTop: 12 }}>
         Start over
       </Link>
+
+      {raw !== null && (
+        <details style={{ marginTop: 24 }}>
+          <summary className="footnote" style={{ cursor: "pointer" }}>
+            Debug: raw data from Vana
+          </summary>
+          <pre className="pre-block" style={{ marginTop: 8 }}>
+            {JSON.stringify(raw, null, 2)}
+          </pre>
+        </details>
+      )}
     </main>
   );
 }

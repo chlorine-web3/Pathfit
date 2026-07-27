@@ -42,7 +42,10 @@ export default function ConnectFlow() {
     const profile = extractLinkedInProfile(state.result.data);
     const experiences = extractLinkedInExperiences(state.result.data);
     const analysis = analyzeFit(profile, experiences);
-    sessionStorage.setItem(FIT_RESULT_KEY, JSON.stringify({ analysis }));
+    sessionStorage.setItem(
+      FIT_RESULT_KEY,
+      JSON.stringify({ analysis, raw: state.result }),
+    );
     router.push("/result");
   }, [state, router]);
 
