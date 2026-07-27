@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { FIT_RESULT_KEY, type FitAnalysis } from "@/lib/pathFit";
+import RoleCharacter from "@/components/RoleCharacter";
 
 export default function ResultPage() {
   const router = useRouter();
@@ -37,25 +38,39 @@ export default function ResultPage() {
           {analysis.summary}
         </p>
 
-        {analysis.recommendations.length > 0 ? (
+        {analysis.character ? (
+          <div style={{ display: "flex", gap: 20, alignItems: "center", flexWrap: "wrap", marginBottom: 16 }}>
+            <RoleCharacter archetypeKey={analysis.character.key} />
+            <div style={{ flex: 1, minWidth: 200 }}>
+              <div className="label">Your best-fit role</div>
+              <div style={{ fontSize: 18, fontWeight: 700, marginBottom: 4 }}>
+                {analysis.character.role}
+              </div>
+              <p style={{ margin: "0 0 6px", fontSize: 14, fontStyle: "italic", color: "#55534d" }}>
+                {analysis.character.tagline}
+              </p>
+              <p style={{ margin: 0, fontSize: 13, color: "#55534d" }}>
+                {analysis.character.personality}
+              </p>
+            </div>
+          </div>
+        ) : (
+          <p className="footnote" style={{ marginTop: 0 }}>
+            Not enough profile detail to build a character yet.
+          </p>
+        )}
+
+        {analysis.recommendations.length > 0 && (
           <>
-            <div className="label">Recommended roles</div>
+            <div className="label">Also worth considering</div>
             <ul style={{ margin: 0, paddingLeft: 18 }}>
               {analysis.recommendations.map((rec) => (
-                <li key={rec.role} style={{ marginBottom: 8, fontSize: 14 }}>
-                  <strong>{rec.role}</strong>
-                  <br />
-                  <span className="footnote" style={{ marginTop: 0 }}>
-                    {rec.reason}
-                  </span>
+                <li key={rec.role} style={{ marginBottom: 4, fontSize: 14 }}>
+                  {rec.role}
                 </li>
               ))}
             </ul>
           </>
-        ) : (
-          <p className="footnote" style={{ marginTop: 0 }}>
-            Not enough profile detail to recommend specific roles yet.
-          </p>
         )}
       </div>
 
