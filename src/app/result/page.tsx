@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import Link from "next/link";
 import { FIT_RESULT_KEY, type FitAnalysis } from "@/lib/pathFit";
 import RoleCharacter from "@/components/RoleCharacter";
 
@@ -31,54 +30,43 @@ export default function ResultPage() {
       <span className="nav-brand" style={{ display: "block", marginBottom: 4 }}>
         Pathfit
       </span>
-      <h1 style={{ fontSize: "clamp(28px, 4.5vw, 44px)", fontWeight: 400, marginBottom: 20 }}>
+      <h1 style={{ fontSize: "clamp(28px, 4.5vw, 44px)", fontWeight: 400, marginBottom: 12 }}>
         Your fit analysis
       </h1>
+      <p className="footnote" style={{ marginTop: 0, marginBottom: 24, fontSize: 14 }}>
+        {analysis.summary}
+      </p>
 
-      <div className="card card-approved">
-        <p style={{ margin: "0 0 16px", fontSize: 14, lineHeight: 1.6 }}>
-          {analysis.summary}
-        </p>
-
-        {analysis.character ? (
-          <div style={{ display: "flex", gap: 20, alignItems: "center", flexWrap: "wrap", marginBottom: 16 }}>
-            <RoleCharacter archetypeKey={analysis.character.key} />
-            <div style={{ flex: 1, minWidth: 200 }}>
-              <div className="label">Your best-fit role</div>
-              <div style={{ fontSize: 18, fontWeight: 700, marginBottom: 4 }}>
-                {analysis.character.role}
-              </div>
-              <p style={{ margin: "0 0 6px", fontSize: 14, fontStyle: "italic", color: "#55534d" }}>
-                {analysis.character.tagline}
-              </p>
-              <p style={{ margin: 0, fontSize: 13, color: "#55534d" }}>
-                {analysis.character.personality}
-              </p>
+      {analysis.character ? (
+        <div className="readout">
+          <div className="role-row">
+            <div>
+              <div className="kicker">Your best-fit role</div>
+              <h3>{analysis.character.role}</h3>
+              <p className="personality">{analysis.character.tagline}</p>
             </div>
+            <RoleCharacter archetypeKey={analysis.character.key} />
           </div>
-        ) : (
-          <p className="footnote" style={{ marginTop: 0 }}>
-            Not enough profile detail to build a character yet.
-          </p>
-        )}
+          <p className="verdict">{analysis.character.personality}</p>
 
-        {analysis.recommendations.length > 0 && (
-          <>
-            <div className="label">Also worth considering</div>
-            <ul style={{ margin: 0, paddingLeft: 18 }}>
-              {analysis.recommendations.map((rec) => (
-                <li key={rec.role} style={{ marginBottom: 4, fontSize: 14 }}>
-                  {rec.role}
-                </li>
-              ))}
-            </ul>
-          </>
-        )}
-      </div>
-
-      <Link href="/" className="btn-ghost" style={{ display: "inline-block", textDecoration: "none", marginTop: 12 }}>
-        Start over
-      </Link>
+          {analysis.recommendations.length > 0 && (
+            <>
+              <div className="label" style={{ marginTop: 14 }}>
+                Also worth considering
+              </div>
+              <ul className="terms-list">
+                {analysis.recommendations.map((rec) => (
+                  <li key={rec.role}>{rec.role}</li>
+                ))}
+              </ul>
+            </>
+          )}
+        </div>
+      ) : (
+        <p className="footnote" style={{ marginTop: 0 }}>
+          Not enough profile detail to build a character yet.
+        </p>
+      )}
     </main>
   );
 }

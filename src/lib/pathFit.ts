@@ -126,7 +126,7 @@ export function analyzeFit(profile: LinkedInProfile | null): FitAnalysis {
     .sort((a, b) => b.score - a.score);
 
   const character = scored[0]?.archetype ?? null;
-  const recommendations: RoleMatch[] = scored.slice(1, 3).map(({ archetype }) => ({
+  const recommendations: RoleMatch[] = scored.slice(1, 5).map(({ archetype }) => ({
     role: archetype.role,
     score: 0,
     reason: "Also worth considering based on your headline/about",
