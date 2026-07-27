@@ -12,10 +12,10 @@ export default function Home() {
       </h1>
 
       <p style={{ fontSize: 17, color: "#55534d", marginBottom: 36, lineHeight: 1.7 }}>
-        Connect your LinkedIn profile and experience to get an honest read on
-        which roles actually match your background — not just keyword
-        matching, but recommendations grounded in what you've actually done.
-        You stay in full control, and you can disconnect at any time.
+        Connect your LinkedIn profile to get an honest read on which roles
+        actually match your background — not just keyword matching, but
+        recommendations grounded in what you've actually done. You stay in
+        full control, and you can disconnect at any time.
       </p>
 
       <div style={{ maxWidth: 420 }}>

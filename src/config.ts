@@ -9,7 +9,7 @@ const privateKey = (process.env.VANA_PRIVATE_KEY ?? "").trim();
 
 if (scopes.length === 0) {
   throw new Error(
-    "Missing VANA_SCOPES. Set VANA_SCOPES in .env.local (comma-separated), e.g. VANA_SCOPES=linkedin.profile,linkedin.experience",
+    "Missing VANA_SCOPES. Set VANA_SCOPES in .env.local (comma-separated), e.g. VANA_SCOPES=linkedin.profile",
   );
 }
 

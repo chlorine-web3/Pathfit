@@ -1,6 +1,6 @@
 # Path-Fit
 
-Analyze your LinkedIn profile to find out how well you fit into various roles — plus job recommendations that truly match your experience.
+Analyze your LinkedIn profile to find out how well you fit into various roles — plus job recommendations that truly match your background.
 
 Built with the Vana Connect flow to port personal data into the app through a user's portable identity. Shows the server-side SDK (`connect()` + `getData()`) and client-side polling via `useDirectVanaConnect()`.
 
@@ -64,12 +64,12 @@ cp .env.local.example .env.local
 # .env.local
 # VANA_PRIVATE_KEY=0x... (64 hex chars after 0x)
 # APP_URL=http://localhost:3001
-# VANA_SCOPES=linkedin.profile,linkedin.experience
+# VANA_SCOPES=linkedin.profile
 pnpm install
 pnpm dev   # Opens on http://localhost:3001
 ```
 
-> Scopes are read from `VANA_SCOPES` only (comma-separated), e.g. `VANA_SCOPES=linkedin.profile,linkedin.experience`.
+> Scopes are read from `VANA_SCOPES` only (comma-separated), e.g. `VANA_SCOPES=linkedin.profile`.
 
 ## Scopes
 

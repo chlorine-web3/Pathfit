@@ -8,7 +8,6 @@ import { FIT_RESULT_KEY, type FitAnalysis } from "@/lib/pathFit";
 export default function ResultPage() {
   const router = useRouter();
   const [analysis, setAnalysis] = useState<FitAnalysis | null>(null);
-  const [raw, setRaw] = useState<unknown>(null);
 
   useEffect(() => {
     const stored = sessionStorage.getItem(FIT_RESULT_KEY);
@@ -17,9 +16,8 @@ export default function ResultPage() {
       return;
     }
     try {
-      const parsed = JSON.parse(stored) as { analysis: FitAnalysis; raw?: unknown };
+      const parsed = JSON.parse(stored) as { analysis: FitAnalysis };
       setAnalysis(parsed.analysis);
-      setRaw(parsed.raw ?? null);
     } catch {
       router.replace("/");
     }
@@ -56,7 +54,7 @@ export default function ResultPage() {
           </>
         ) : (
           <p className="footnote" style={{ marginTop: 0 }}>
-            Not enough profile/experience detail to recommend specific roles yet.
+            Not enough profile detail to recommend specific roles yet.
           </p>
         )}
       </div>
@@ -64,17 +62,6 @@ export default function ResultPage() {
       <Link href="/" className="btn-ghost" style={{ display: "inline-block", textDecoration: "none", marginTop: 12 }}>
         Start over
       </Link>
-
-      {raw !== null && (
-        <details style={{ marginTop: 24 }}>
-          <summary className="footnote" style={{ cursor: "pointer" }}>
-            Debug: raw data from Vana
-          </summary>
-          <pre className="pre-block" style={{ marginTop: 8 }}>
-            {JSON.stringify(raw, null, 2)}
-          </pre>
-        </details>
-      )}
     </main>
   );
 }

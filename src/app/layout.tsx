@@ -11,7 +11,7 @@ const headingFont = Inter({
 export const metadata: Metadata = {
   title: "PathFIt",
   description:
-    "Analyze your LinkedIn profile to find how well you fit different roles — job recommendations that actually match your experience.",
+    "Analyze your LinkedIn profile to find how well you fit different roles — job recommendations that actually match your background.",
 };
 
 export default function RootLayout({

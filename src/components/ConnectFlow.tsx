@@ -9,12 +9,7 @@
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { useDirectVanaConnect } from "@opendatalabs/vana-sdk/react";
-import {
-  FIT_RESULT_KEY,
-  analyzeFit,
-  extractLinkedInExperiences,
-  extractLinkedInProfile,
-} from "@/lib/pathFit";
+import { FIT_RESULT_KEY, analyzeFit, extractLinkedInProfile } from "@/lib/pathFit";
 
 async function fetchJson(input: string, init?: RequestInit) {
   const res = await fetch(input, init);
@@ -40,12 +35,8 @@ export default function ConnectFlow() {
   useEffect(() => {
     if (state.type !== "done") return;
     const profile = extractLinkedInProfile(state.result.data);
-    const experiences = extractLinkedInExperiences(state.result.data);
-    const analysis = analyzeFit(profile, experiences);
-    sessionStorage.setItem(
-      FIT_RESULT_KEY,
-      JSON.stringify({ analysis, raw: state.result }),
-    );
+    const analysis = analyzeFit(profile);
+    sessionStorage.setItem(FIT_RESULT_KEY, JSON.stringify({ analysis }));
     router.push("/result");
   }, [state, router]);
 
