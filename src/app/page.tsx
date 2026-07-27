@@ -1,67 +1,127 @@
 import ConnectFlow from "@/components/ConnectFlow";
+import RoleCharacter from "@/components/RoleCharacter";
 
 const STEPS = [
   {
-    number: "01",
-    title: "Read the profile",
-    desc: "Roles, tenure, scope and shipped outcomes — parsed once at connect time.",
+    n: "01",
+    title: "Connect once",
+    desc: "One button below links your LinkedIn profile through Vana Connect. We read your headline and about section — nothing else, and nothing you haven't already published. About a minute.",
   },
   {
-    number: "02",
-    title: "Score the gap",
-    desc: "Each opening gets a fit number and the specific evidence behind it.",
+    n: "02",
+    title: "We read the profile",
+    desc: "Your headline and about text are matched against the language real job postings use for a set of common roles — not a guess, a keyword-grounded comparison.",
   },
   {
-    number: "03",
-    title: "Rank, then explain",
-    desc: "Ordered matches with what is missing, so you know what to close.",
+    n: "03",
+    title: "You get the result",
+    desc: "The best-matching role, why it matched, and a couple of others worth considering — on its own page, not mixed in with the marketing.",
   },
 ];
 
 export default function Home() {
   return (
     <>
-      <header className="site-header">
-        <div style={{ display: "flex", alignItems: "baseline", gap: 10 }}>
-          <span className="badge">PATHFIT</span>
-          <span className="badge-tag">Role Fit Engine</span>
-        </div>
-        <nav className="nav-links">
-          <a href="#how-it-works" className="nav-link">How it works</a>
-          <a href="#" className="nav-link">Privacy</a>
-          <a href="#connect" className="nav-cta">Connect LinkedIn</a>
-        </nav>
-      </header>
+      <nav className="site-nav">
+        <span className="nav-brand">Pathfit</span>
+        <a href="#how">How it works</a>
+        <a href="#read">Example result</a>
+        <a href="#data">Your data</a>
+        <a href="#connect">Connect</a>
+      </nav>
 
-      <div className="split-layout">
-        <div className="split-col" id="connect">
-          <div className="kicker">01 — Connect</div>
-          <h1 className="headline" style={{ fontSize: "clamp(32px, 4.5vw, 52px)" }}>
-            How well do you fit your next role?
+      <div className="wrap">
+        <section className="hero">
+          <h1 className="display">
+            <span className="line">How well do you fit</span>
+            <span className="line">your next role?</span>
           </h1>
-          <p style={{ fontSize: 16, color: "var(--muted)", lineHeight: 1.6, maxWidth: 480 }}>
-            An honest read on which roles actually match your background —
-            grounded in what you have done, not keyword overlap. You stay in
-            control and can disconnect at any time.
+          <p className="sub">
+            Pathfit reads your LinkedIn profile and tells you, plainly, which
+            roles it actually matches — not keyword stuffing, not flattery. A
+            read grounded in what your profile already says about you.
           </p>
+        </section>
 
-          <hr className="divider-line" />
-
-          <ConnectFlow />
-        </div>
-
-        <div className="split-divider" />
-
-        <div className="split-col" id="how-it-works">
-          {STEPS.map((step) => (
-            <div key={step.number} className="step">
-              <div className="step-number">{step.number}</div>
-              <div className="step-title">{step.title}</div>
-              <div className="step-desc">{step.desc}</div>
+        <section id="read" aria-label="Example result">
+          <div className="readout">
+            <div className="role-row">
+              <div>
+                <div className="kicker">Example result</div>
+                <h3>Finance / Accounting</h3>
+                <p className="personality">
+                  Keeps the numbers honest down to the last cent.
+                </p>
+              </div>
+              <RoleCharacter archetypeKey="finance-accounting" />
             </div>
-          ))}
-        </div>
+            <p className="verdict">
+              Careful, rule-following, and calm even when the books don&apos;t
+              balance yet — matched from the accounting and financial-reporting
+              language already in your headline and about section.
+            </p>
+            <div className="label" style={{ marginTop: 14 }}>
+              Also worth considering
+            </div>
+            <ul className="terms-list">
+              <li>Business Analyst</li>
+              <li>Customer Support</li>
+            </ul>
+          </div>
+        </section>
+
+        <section className="steps-section" id="how">
+          <span className="kicker">How the read is made</span>
+          <div className="steps">
+            {STEPS.map((step) => (
+              <div key={step.n} className="step">
+                <div className="n">{step.n}</div>
+                <h3>{step.title}</h3>
+                <p>{step.desc}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section className="quote-section" id="data">
+          <span className="kicker">Your data</span>
+          <figure>
+            <blockquote>
+              &ldquo;Connected once, readable by you, revocable any time. Your
+              profile is never stored by this app.&rdquo;
+            </blockquote>
+            <figcaption>— The whole of our data policy, in one sentence</figcaption>
+          </figure>
+          <ul className="terms-grid">
+            <li>
+              <strong>Read-only.</strong> We read your LinkedIn headline and
+              about section. No messages, no connections, no posts.
+            </li>
+            <li>
+              <strong>Saved on your own server.</strong> Your profile data
+              lives on your Vana personal server, not on ours.
+            </li>
+            <li>
+              <strong>Disconnect any time.</strong> One click revokes access —
+              nothing about you stays behind on our side.
+            </li>
+          </ul>
+        </section>
+
+        <section className="close-section" id="connect">
+          <h2>Connect once, and read the result.</h2>
+          <p className="sub">
+            One button, one profile, about a minute. If the read tells you
+            your profile doesn&apos;t match the role you want, that&apos;s worth
+            knowing now.
+          </p>
+          <div className="connect-box">
+            <ConnectFlow />
+          </div>
+        </section>
       </div>
+
+      <footer className="site-footer">Pathfit — role fit, read from your profile.</footer>
     </>
   );
 }

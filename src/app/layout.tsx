@@ -1,11 +1,17 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Cormorant_Garamond, Lora } from "next/font/google";
 import "./globals.css";
 
-const headingFont = Inter({
-  weight: ["700", "800"],
+const headingFont = Cormorant_Garamond({
+  weight: ["400", "600"],
   subsets: ["latin"],
   variable: "--font-heading",
+});
+
+const bodyFont = Lora({
+  weight: ["400", "600"],
+  subsets: ["latin"],
+  variable: "--font-body",
 });
 
 export const metadata: Metadata = {
@@ -20,7 +26,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={headingFont.variable}>
+    <html lang="en" className={`${headingFont.variable} ${bodyFont.variable}`}>
       <body>{children}</body>
     </html>
   );

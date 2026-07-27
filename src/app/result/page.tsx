@@ -27,9 +27,11 @@ export default function ResultPage() {
   if (!analysis) return null;
 
   return (
-    <main style={{ maxWidth: 640, padding: "64px 24px", margin: "0 auto" }}>
-      <div className="badge">PATHFIT</div>
-      <h1 className="headline" style={{ fontSize: "clamp(28px, 4.5vw, 44px)" }}>
+    <main className="wrap" style={{ maxWidth: 640, padding: "64px 24px" }}>
+      <span className="nav-brand" style={{ display: "block", marginBottom: 4 }}>
+        Pathfit
+      </span>
+      <h1 style={{ fontSize: "clamp(28px, 4.5vw, 44px)", fontWeight: 400, marginBottom: 20 }}>
         Your fit analysis
       </h1>
 
