@@ -1,32 +1,13 @@
 import ConnectFlow from "@/components/ConnectFlow";
 import RoleCharacter from "@/components/RoleCharacter";
 
-const STEPS = [
-  {
-    n: "01",
-    title: "Connect once",
-    desc: "One button below links your LinkedIn profile through Vana Connect. We read your headline and about section — nothing else, and nothing you haven't already published. About a minute.",
-  },
-  {
-    n: "02",
-    title: "We read the profile",
-    desc: "Your headline and about text are matched against the language real job postings use for a set of common roles — not a guess, a keyword-grounded comparison.",
-  },
-  {
-    n: "03",
-    title: "You get the result",
-    desc: "The best-matching role, why it matched, and a couple of others worth considering — on its own page, not mixed in with the marketing.",
-  },
-];
-
 export default function Home() {
   return (
     <>
       <nav className="site-nav">
         <span className="nav-brand">Pathfit</span>
-        <a href="#how">How it works</a>
+        <a href="#explanation">Explanation</a>
         <a href="#read">Example result</a>
-        <a href="#data">Your data</a>
         <a href="#connect">Connect</a>
       </nav>
 
@@ -43,17 +24,37 @@ export default function Home() {
           </p>
         </section>
 
-        <section className="steps-section" id="how">
-          <span className="kicker">How the read is made</span>
-          <div className="steps">
-            {STEPS.map((step) => (
-              <div key={step.n} className="step">
-                <div className="n">{step.n}</div>
-                <h3>{step.title}</h3>
-                <p>{step.desc}</p>
-              </div>
-            ))}
-          </div>
+        <section className="explanation-section" id="explanation">
+          <span className="kicker">Explanation</span>
+          <p>
+            Pathfit connects to your LinkedIn profile through Vana Connect and
+            reads two things: your headline, and your about section. That text
+            is compared against the language real job postings use for a set
+            of common roles, and you get back whichever role your profile
+            currently matches best — along with a couple of others worth
+            considering. That is the entire mechanism. There is no résumé
+            parsing, no interview simulation, no AI writing a story about your
+            career. It is a keyword-grounded comparison between what your
+            profile says and what a role actually asks for, and it tells you
+            the result plainly, whether that result is flattering or not.
+          </p>
+          <p>
+            The reason this matters is simple: your profile is the thing
+            recruiters, hiring managers, and tools like this one actually see.
+            Not your potential, not what you privately know you can do — the
+            words you have written down. If your headline says one thing and
+            the role you want asks for another, that gap is real, and it will
+            show up here before it shows up in a rejection. A weak or
+            mismatched result is not a verdict on you as a person; it is
+            information about your profile as currently written, and it is
+            far cheaper to fix here than to find out after forty
+            applications.
+          </p>
+          <p>
+            So take the result for what it is: a plain, honest read of the
+            distance between your profile and the role you are aiming for —
+            nothing dressed up, nothing oversold.
+          </p>
         </section>
 
         <section id="read" aria-label="Example result">
@@ -81,31 +82,6 @@ export default function Home() {
               <li>Customer Support</li>
             </ul>
           </div>
-        </section>
-
-        <section className="quote-section" id="data">
-          <span className="kicker">Your data</span>
-          <figure>
-            <blockquote>
-              &ldquo;Connected once, readable by you, revocable any time. Your
-              profile is never stored by this app.&rdquo;
-            </blockquote>
-            <figcaption>— The whole of our data policy, in one sentence</figcaption>
-          </figure>
-          <ul className="terms-grid">
-            <li>
-              <strong>Read-only.</strong> We read your LinkedIn headline and
-              about section. No messages, no connections, no posts.
-            </li>
-            <li>
-              <strong>Saved on your own server.</strong> Your profile data
-              lives on your Vana personal server, not on ours.
-            </li>
-            <li>
-              <strong>Disconnect any time.</strong> One click revokes access —
-              nothing about you stays behind on our side.
-            </li>
-          </ul>
         </section>
 
         <section className="close-section" id="connect">
