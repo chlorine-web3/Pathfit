@@ -1,6 +1,6 @@
-function Person({ color }: { color: string }) {
+function Person({ color, size }: { color: string; size: number }) {
   return (
-    <svg width="96" height="96" viewBox="0 0 96 96" fill="none">
+    <svg width={size} height={size} viewBox="0 0 96 96" fill="none">
       <circle cx="48" cy="36" r="18" fill="#ffe0bd" stroke={color} strokeWidth="2.5" />
       <path
         d="M16 88c0-19 14-30 32-30s32 11 32 30"
@@ -13,24 +13,26 @@ function Person({ color }: { color: string }) {
   );
 }
 
-function Badge({ color, children }: { color: string; children: React.ReactNode }) {
+function Badge({ color, size, children }: { color: string; size: number; children: React.ReactNode }) {
+  const badgeSize = Math.round(size * (34 / 96));
+  const iconScale = badgeSize / 34;
   return (
     <div
       style={{
         position: "absolute",
-        bottom: -4,
-        right: -4,
-        width: 34,
-        height: 34,
+        bottom: -4 * iconScale,
+        right: -4 * iconScale,
+        width: badgeSize,
+        height: badgeSize,
         borderRadius: "50%",
         background: color,
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
-        border: "2px solid #fff",
+        border: `${Math.max(1, 2 * iconScale)}px solid #fff`,
       }}
     >
-      {children}
+      <div style={{ transform: `scale(${iconScale})`, display: "flex" }}>{children}</div>
     </div>
   );
 }
@@ -161,14 +163,20 @@ const ARCHETYPE_VISUALS: Record<string, { color: string; Icon: () => React.React
   "customer-support": { color: "#1f9e7a", Icon: Headset },
 };
 
-export default function RoleCharacter({ archetypeKey }: { archetypeKey: string }) {
+export default function RoleCharacter({
+  archetypeKey,
+  size = 96,
+}: {
+  archetypeKey: string;
+  size?: number;
+}) {
   const visual = ARCHETYPE_VISUALS[archetypeKey] ?? { color: "#8a8a86", Icon: Briefcase };
   const { color, Icon } = visual;
 
   return (
-    <div style={{ position: "relative", width: 96, height: 96, margin: "0 auto" }}>
-      <Person color={color} />
-      <Badge color={color}>
+    <div style={{ position: "relative", width: size, height: size, margin: "0 auto", flexShrink: 0 }}>
+      <Person color={color} size={size} />
+      <Badge color={color} size={size}>
         <Icon />
       </Badge>
     </div>

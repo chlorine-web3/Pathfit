@@ -17,14 +17,24 @@ export interface RoleArchetype {
 }
 
 export interface RoleMatch {
+  key: string;
   role: string;
-  score: number;
-  reason: string;
+  tagline: string;
+  /** Real, derived from keyword overlap — not a fabricated confidence score. */
+  matchPercent: number;
+  matchedKeywords: number;
+  totalKeywords: number;
 }
 
 export interface FitAnalysis {
   summary: string;
+  profileName: string;
+  profileHeadline: string | null;
   character: RoleArchetype | null;
+  /** Same derivation as RoleMatch.matchPercent, for the best-fit role. */
+  characterMatchPercent: number;
+  /** The subset of the best-fit role's keywords actually found in the profile text. */
+  characterMatchedKeywords: string[];
   recommendations: RoleMatch[];
 }
 
@@ -116,28 +126,48 @@ export const ROLE_ARCHETYPES: RoleArchetype[] = [
 ];
 
 export function analyzeFit(profile: LinkedInProfile | null): FitAnalysis {
-  const profileText = `${profile?.headline ?? ""} ${profile?.about ?? ""}`.toLowerCase();
+  const headline = profile?.headline?.trim() || null;
+  const about = profile?.about ?? "";
+  const profileText = `${headline ?? ""} ${about}`.toLowerCase();
 
-  const scored = ROLE_ARCHETYPES.map((archetype) => ({
-    archetype,
-    score: archetype.keywords.filter((keyword) => profileText.includes(keyword)).length,
-  }))
-    .filter((match) => match.score > 0)
-    .sort((a, b) => b.score - a.score);
+  const scored = ROLE_ARCHETYPES.map((archetype) => {
+    const matchedKeywordList = archetype.keywords.filter((keyword) => profileText.includes(keyword));
+    // Derived directly from the same keyword count the ranking uses — not a
+    // separately invented confidence number.
+    const matchPercent = Math.min(100, Math.round((matchedKeywordList.length / archetype.keywords.length) * 100));
+    return { archetype, matchedKeywordList, matchedKeywords: matchedKeywordList.length, matchPercent };
+  })
+    .filter((match) => match.matchedKeywords > 0)
+    .sort((a, b) => b.matchedKeywords - a.matchedKeywords);
 
-  const character = scored[0]?.archetype ?? null;
-  const recommendations: RoleMatch[] = scored.slice(1, 5).map(({ archetype }) => ({
+  const best = scored[0] ?? null;
+  const character = best?.archetype ?? null;
+  const characterMatchPercent = best?.matchPercent ?? 0;
+  const characterMatchedKeywords = best?.matchedKeywordList ?? [];
+
+  const recommendations: RoleMatch[] = scored.slice(1, 5).map(({ archetype, matchedKeywords, matchPercent }) => ({
+    key: archetype.key,
     role: archetype.role,
-    score: 0,
-    reason: "Also worth considering based on your headline/about",
+    tagline: archetype.tagline,
+    matchPercent,
+    matchedKeywords,
+    totalKeywords: archetype.keywords.length,
   }));
 
   const nameOrYou = profile?.fullName ?? "You";
-  const summary = profile?.headline
-    ? `${nameOrYou} currently presents as "${profile.headline}".`
+  const summary = headline
+    ? `${nameOrYou} currently presents as "${headline}".`
     : `${nameOrYou}'s LinkedIn profile doesn't have a headline set.`;
 
-  return { summary, character, recommendations };
+  return {
+    summary,
+    profileName: nameOrYou,
+    profileHeadline: headline,
+    character,
+    characterMatchPercent,
+    characterMatchedKeywords,
+    recommendations,
+  };
 }
 
 // The exact shape readApprovedData() hands back isn't fixed (varies by

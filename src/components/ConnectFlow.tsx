@@ -36,7 +36,7 @@ export default function ConnectFlow() {
     if (state.type !== "done") return;
     const profile = extractLinkedInProfile(state.result.data);
     const analysis = analyzeFit(profile);
-    sessionStorage.setItem(FIT_RESULT_KEY, JSON.stringify({ analysis }));
+    sessionStorage.setItem(FIT_RESULT_KEY, JSON.stringify({ analysis, analyzedAt: Date.now() }));
     router.push("/result");
   }, [state, router]);
 
