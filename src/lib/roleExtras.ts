@@ -246,6 +246,156 @@ export const ROLE_EXTRAS: Record<string, RoleExtra> = {
       ],
     },
   },
+  "graphic-designer": {
+    entryLevelTitles: ["Junior Graphic Designer", "Visual Designer (Entry-Level)", "Design Assistant", "Junior Illustrator"],
+    nextSteps: {
+      skills: [
+        "Adobe Illustrator/Photoshop end to end, not just filters",
+        "Typography and layout fundamentals",
+        "Delivering final files in the formats a printer or dev actually needs",
+      ],
+      certifications: ["None required — a portfolio matters more than a badge here", "Adobe Certified Professional, if you want something on paper"],
+      portfolio: [
+        "5–8 varied pieces (branding, print, digital) in one place",
+        "One project shown with early sketches through the final version",
+      ],
+    },
+  },
+  "operations-logistics": {
+    entryLevelTitles: ["Logistics Coordinator", "Operations Assistant", "Warehouse Supervisor (Entry-Level)", "Supply Chain Analyst (Entry-Level)"],
+    nextSteps: {
+      skills: [
+        "Inventory tracking without relying on memory",
+        "Reading a supply chain report and spotting the bottleneck",
+        "Basic Excel for stock and shipment tracking",
+      ],
+      certifications: ["None required to start — a CSCP/CPIM later helps for senior roles"],
+      portfolio: [
+        "A process you improved, even informally, with a before/after",
+        "Any documented inventory or shipment tracking system you've run",
+      ],
+    },
+  },
+  "it-support": {
+    entryLevelTitles: ["IT Support Technician", "Help Desk Associate", "Junior System Administrator", "Desktop Support Specialist"],
+    nextSteps: {
+      skills: [
+        "Diagnosing a problem before escalating it",
+        "Basic networking (DNS, DHCP, IP addressing)",
+        "Ticketing-system discipline — clear notes, not vague ones",
+      ],
+      certifications: ["CompTIA A+", "CompTIA Network+ for a networking-leaning path"],
+      portfolio: [
+        "A home lab or personal setup you can explain end to end",
+        "Documented troubleshooting steps for a real problem you solved",
+      ],
+    },
+  },
+  "quality-assurance": {
+    entryLevelTitles: ["QA Tester", "Junior QA Engineer", "Software Tester (Entry-Level)", "Manual QA Analyst"],
+    nextSteps: {
+      skills: [
+        "Writing a test case someone else can actually follow",
+        "Bug reports precise enough to reproduce blind",
+        "Basics of test automation, even one tool",
+      ],
+      certifications: ["ISTQB Foundation Level"],
+      portfolio: [
+        "A test plan for a real (or side-project) app",
+        "Evidence of bugs you found and how you reported them",
+      ],
+    },
+  },
+  "legal-compliance": {
+    entryLevelTitles: ["Legal Assistant", "Paralegal (Entry-Level)", "Compliance Associate", "Junior Compliance Officer"],
+    nextSteps: {
+      skills: [
+        "Reading a contract and flagging what actually matters",
+        "Basic regulatory research for your jurisdiction",
+        "Precise, unambiguous written communication",
+      ],
+      certifications: ["Paralegal certificate, if not already law-qualified", "Compliance/AML training where relevant"],
+      portfolio: [
+        "A redlined contract or compliance checklist you can walk through",
+        "Any case brief or memo written under a deadline",
+      ],
+    },
+  },
+  "teacher-trainer": {
+    entryLevelTitles: ["Junior Teacher", "Training Coordinator", "Teaching Assistant", "Corporate Trainer (Entry-Level)"],
+    nextSteps: {
+      skills: [
+        "Building a lesson plan someone else could teach from",
+        "Explaining the same concept three different ways",
+        "Basic classroom or session management",
+      ],
+      certifications: ["Teaching certification relevant to your subject/region", "TEFL/TESOL if teaching English"],
+      portfolio: [
+        "A sample lesson plan or training module",
+        "Any feedback or outcomes from people you've actually taught",
+      ],
+    },
+  },
+  "administrative-staff": {
+    entryLevelTitles: ["Administrative Assistant", "Office Administrator", "Admin Staff", "Executive Assistant (Entry-Level)"],
+    nextSteps: {
+      skills: [
+        "Calendar and inbox management that doesn't drop things",
+        "Filing and document systems others can actually find things in",
+        "Comfortable with Word/Excel/Google Workspace day to day",
+      ],
+      certifications: ["None required — reliability matters more than a badge here"],
+      portfolio: [
+        "A system you built to organize something, like files or schedules",
+        "Any example of keeping a process running smoothly under load",
+      ],
+    },
+  },
+  "public-relations": {
+    entryLevelTitles: ["PR Coordinator", "Communications Assistant", "Junior Communications Officer", "Media Relations Associate"],
+    nextSteps: {
+      skills: [
+        "Writing a press release a journalist would actually read",
+        "Staying composed drafting a response during a crisis",
+        "Basic media list building and outreach",
+      ],
+      certifications: ["None required — writing samples carry more weight than a cert"],
+      portfolio: [
+        "A press release or media pitch you wrote, real or practice",
+        "Any coverage or response you helped generate, even small",
+      ],
+    },
+  },
+  "research-analyst": {
+    entryLevelTitles: ["Research Assistant", "Junior Research Analyst", "Survey Coordinator", "Research Associate (Entry-Level)"],
+    nextSteps: {
+      skills: [
+        "Designing a survey that doesn't lead the answer",
+        "Basic statistical literacy — knowing what a result actually shows",
+        "Summarizing findings for someone who won't read the full report",
+      ],
+      certifications: ["None required — a solid research writing sample matters more"],
+      portfolio: [
+        "One research summary or literature review you can walk through",
+        "Evidence of a conclusion you reached from real data, not assumption",
+      ],
+    },
+  },
+  "management-consultant": {
+    entryLevelTitles: ["Junior Consultant", "Business Analyst (Consulting)", "Associate Consultant", "Strategy Analyst (Entry-Level)"],
+    nextSteps: {
+      skills: [
+        "Structuring a messy problem into a clear framework",
+        "Building a slide someone could present without you in the room",
+        "Comfortable presenting a recommendation to skeptical stakeholders",
+      ],
+      certifications: ["None required — case-interview performance and past projects carry more weight"],
+      portfolio: [
+        "One structured case study: problem, analysis, recommendation",
+        "Any project where you influenced a real decision, even a small one",
+      ],
+    },
+  },
 };
 
 export function getRoleExtra(archetype: RoleArchetype | null): RoleExtra | null {

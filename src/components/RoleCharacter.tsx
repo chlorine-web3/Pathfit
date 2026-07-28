@@ -148,6 +148,115 @@ function Headset() {
   );
 }
 
+function Palette() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+      <path
+        d="M12 4c-4.4 0-8 3.4-8 7.5 0 3 2.2 4.5 4.5 4.5.8 0 1-.6.6-1.2-.5-.8.1-1.8 1.1-1.8H15c2.8 0 5-2 5-4.5C20 5.9 16.4 4 12 4z"
+        stroke="#fff"
+        strokeWidth="1.6"
+        strokeLinejoin="round"
+      />
+      <circle cx="9" cy="9.5" r="1" fill="#fff" />
+      <circle cx="13" cy="7.5" r="1" fill="#fff" />
+      <circle cx="16" cy="10" r="1" fill="#fff" />
+    </svg>
+  );
+}
+
+function Package() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+      <path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z" stroke="#fff" strokeWidth="1.7" strokeLinejoin="round" />
+      <path d="M4 7.5l8 4.5 8-4.5M12 12v9" stroke="#fff" strokeWidth="1.7" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+function Server() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+      <rect x="4" y="4" width="16" height="6" rx="1.2" stroke="#fff" strokeWidth="1.8" />
+      <rect x="4" y="14" width="16" height="6" rx="1.2" stroke="#fff" strokeWidth="1.8" />
+      <circle cx="7.5" cy="7" r="0.8" fill="#fff" />
+      <circle cx="7.5" cy="17" r="0.8" fill="#fff" />
+    </svg>
+  );
+}
+
+function ShieldCheck() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+      <path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z" stroke="#fff" strokeWidth="1.7" strokeLinejoin="round" />
+      <path d="M9 12l2 2 4-4" stroke="#fff" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+function Scale() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+      <path d="M12 3v18M7 21h10M12 3l-5 5m5-5l5 5" stroke="#fff" strokeWidth="1.7" strokeLinecap="round" />
+      <path
+        d="M3 9l4-1 4 1-2 5a2.5 2.5 0 0 1-4 0l-2-5zM13 9l4-1 4 1-2 5a2.5 2.5 0 0 1-4 0l-2-5z"
+        stroke="#fff"
+        strokeWidth="1.4"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+function GraduationCap() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+      <path d="M12 4L2 9l10 5 10-5-10-5z" stroke="#fff" strokeWidth="1.6" strokeLinejoin="round" />
+      <path d="M6 11.5V17c0 1.4 2.7 2.5 6 2.5s6-1.1 6-2.5v-5.5" stroke="#fff" strokeWidth="1.6" strokeLinecap="round" />
+      <path d="M22 9v6" stroke="#fff" strokeWidth="1.6" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+function Folder() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+      <path
+        d="M3 6.5A1.5 1.5 0 0 1 4.5 5H10l2 2h7.5A1.5 1.5 0 0 1 21 8.5v9A1.5 1.5 0 0 1 19.5 19h-15A1.5 1.5 0 0 1 3 17.5v-11z"
+        stroke="#fff"
+        strokeWidth="1.7"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+function SpeechBubble() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+      <path d="M4 5h16v11H9l-5 4V5z" stroke="#fff" strokeWidth="1.8" strokeLinejoin="round" />
+      <path d="M8 9h8M8 12.5h5" stroke="#fff" strokeWidth="1.6" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+function MagnifyingGlass() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+      <circle cx="10.5" cy="10.5" r="6.5" stroke="#fff" strokeWidth="1.8" />
+      <path d="M20 20l-5-5" stroke="#fff" strokeWidth="1.8" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+function Compass() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+      <circle cx="12" cy="12" r="9" stroke="#fff" strokeWidth="1.8" />
+      <path d="M15 9l-2 6-6 2 2-6 6-2z" stroke="#fff" strokeWidth="1.4" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
 const ARCHETYPE_VISUALS: Record<string, { color: string; Icon: () => React.ReactElement }> = {
   "software-engineer": { color: "#3a8fc9", Icon: Laptop },
   "data-analyst": { color: "#1f9e7a", Icon: BarChart },
@@ -161,6 +270,16 @@ const ARCHETYPE_VISUALS: Record<string, { color: string; Icon: () => React.React
   "content-writer": { color: "#5a9bd8", Icon: Pen },
   "finance-accounting": { color: "#3a8fc9", Icon: Calculator },
   "customer-support": { color: "#1f9e7a", Icon: Headset },
+  "graphic-designer": { color: "#c2549c", Icon: Palette },
+  "operations-logistics": { color: "#a9762f", Icon: Package },
+  "it-support": { color: "#54677a", Icon: Server },
+  "quality-assurance": { color: "#2b9348", Icon: ShieldCheck },
+  "legal-compliance": { color: "#5c4d8f", Icon: Scale },
+  "teacher-trainer": { color: "#c99a2e", Icon: GraduationCap },
+  "administrative-staff": { color: "#6b8f71", Icon: Folder },
+  "public-relations": { color: "#b5533c", Icon: SpeechBubble },
+  "research-analyst": { color: "#3d7a91", Icon: MagnifyingGlass },
+  "management-consultant": { color: "#4b3f8f", Icon: Compass },
 };
 
 export default function RoleCharacter({
