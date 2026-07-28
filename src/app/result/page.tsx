@@ -18,7 +18,6 @@ interface StoredResult {
 export default function ResultPage() {
   const router = useRouter();
   const [stored, setStored] = useState<StoredResult | null>(null);
-  const [shareState, setShareState] = useState<"idle" | "copied">("idle");
 
   useEffect(() => {
     const raw = sessionStorage.getItem(FIT_RESULT_KEY);
@@ -42,29 +41,6 @@ export default function ResultPage() {
     : null;
 
   const handleDownloadPdf = () => window.print();
-
-  const handleShare = async () => {
-    const shareText = analysis.character
-      ? `My Pathfit result: ${analysis.character.role} — ${analysis.characterMatchPercent}% match. Read from my LinkedIn profile via Pathfit.`
-      : "I just ran my LinkedIn profile through Pathfit.";
-
-    if (navigator.share) {
-      try {
-        await navigator.share({ title: "Pathfit — my fit analysis", text: shareText });
-      } catch {
-        // user cancelled the share sheet — nothing to do
-      }
-      return;
-    }
-
-    try {
-      await navigator.clipboard.writeText(shareText);
-      setShareState("copied");
-      setTimeout(() => setShareState("idle"), 2000);
-    } catch {
-      // clipboard blocked — nothing more we can do without a backend
-    }
-  };
 
   return (
     <>
@@ -187,12 +163,6 @@ export default function ResultPage() {
         <section className="cta-row no-print">
           <button type="button" className="btn-primary" onClick={handleDownloadPdf}>
             Download result (PDF)
-          </button>
-          <a href="/" className="btn-ghost">
-            Retake the read
-          </a>
-          <button type="button" className="btn-ghost" onClick={handleShare}>
-            {shareState === "copied" ? "Copied to clipboard" : "Share result"}
           </button>
         </section>
       </main>
