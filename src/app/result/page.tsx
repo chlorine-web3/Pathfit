@@ -35,6 +35,7 @@ export default function ResultPage() {
   if (!stored) return null;
   const { analysis, analyzedAt } = stored;
   const extra = getRoleExtra(analysis.character);
+  const hasMatch = analysis.character.key !== "other";
 
   const analyzedDate = analyzedAt
     ? new Date(analyzedAt).toLocaleDateString(undefined, { year: "numeric", month: "long", day: "numeric" })
@@ -62,9 +63,11 @@ export default function ResultPage() {
               {analysis.summary}
             </p>
           </div>
-          <div className="result-hero-ring">
-            <MatchRing percent={analysis.characterMatchPercent} size={128} />
-          </div>
+          {hasMatch && (
+            <div className="result-hero-ring">
+              <MatchRing percent={analysis.characterMatchPercent} size={128} />
+            </div>
+          )}
         </section>
 
         <section className="best-fit-card fade-in-up" aria-label="Your best-fit role">
@@ -79,18 +82,20 @@ export default function ResultPage() {
 
           <p className="verdict">{analysis.character.personality}</p>
 
-          <div className="best-fit-match">
-            <div className="field-row">
-              <span className="label" style={{ marginBottom: 0 }}>
-                Match score
-              </span>
-              <span className="role-card-percent">{analysis.characterMatchPercent}%</span>
+          {hasMatch && (
+            <div className="best-fit-match">
+              <div className="field-row">
+                <span className="label" style={{ marginBottom: 0 }}>
+                  Match score
+                </span>
+                <span className="role-card-percent">{analysis.characterMatchPercent}%</span>
+              </div>
+              <MatchBar
+                percent={analysis.characterMatchPercent}
+                label={`${analysis.character.role} match: ${analysis.characterMatchPercent}%`}
+              />
             </div>
-            <MatchBar
-              percent={analysis.characterMatchPercent}
-              label={`${analysis.character.role} match: ${analysis.characterMatchPercent}%`}
-            />
-          </div>
+          )}
 
           {analysis.characterMatchedKeywords.length > 0 && (
             <div className="chip-row">
