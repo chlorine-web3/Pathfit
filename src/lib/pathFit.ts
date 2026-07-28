@@ -275,13 +275,44 @@ export const OTHER_ARCHETYPE: RoleArchetype = {
   keywords: [],
 };
 
+function escapeRegExp(value: string): string {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+// Short tokens (<=3 chars, e.g. "ui", "hr", "qa") need word boundaries or
+// they false-positive inside unrelated words (e.g. "ui" inside "quiet").
+// Longer tokens keep plain substring matching, which is intentionally
+// suffix-tolerant (e.g. "engineer" also catches "engineering").
+function containsToken(profileText: string, token: string): boolean {
+  if (token.length <= 3) {
+    return new RegExp(`\\b${escapeRegExp(token)}\\b`).test(profileText);
+  }
+  return profileText.includes(token);
+}
+
+const STOPWORDS = new Set(["and", "dan", "the", "of", "a", "an", "in", "on", "for", "to", "di", "ke", "yang"]);
+
+// A keyword is "found" if its significant words all appear somewhere in the
+// profile text — not necessarily as one exact adjacent phrase. This is a
+// looser definition of "matched" than requiring the literal phrase, so
+// fewer profiles fall through to the no-signal "Other" result, while every
+// match is still a real word actually present in the profile.
+function keywordMatches(profileText: string, keyword: string): boolean {
+  const tokens = keyword
+    .split(" ")
+    .map((token) => token.trim())
+    .filter((token) => token.length > 0 && !STOPWORDS.has(token));
+  if (tokens.length === 0) return false;
+  return tokens.every((token) => containsToken(profileText, token));
+}
+
 export function analyzeFit(profile: LinkedInProfile | null): FitAnalysis {
   const headline = profile?.headline?.trim() || null;
   const about = profile?.about ?? "";
   const profileText = `${headline ?? ""} ${about}`.toLowerCase();
 
   const scored = ROLE_ARCHETYPES.map((archetype) => {
-    const matchedKeywordList = archetype.keywords.filter((keyword) => profileText.includes(keyword));
+    const matchedKeywordList = archetype.keywords.filter((keyword) => keywordMatches(profileText, keyword));
     // Derived directly from the same keyword count the ranking uses — not a
     // separately invented confidence number.
     const matchPercent = Math.min(100, Math.round((matchedKeywordList.length / archetype.keywords.length) * 100));
