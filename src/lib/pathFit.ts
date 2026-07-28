@@ -30,7 +30,7 @@ export interface FitAnalysis {
   summary: string;
   profileName: string;
   profileHeadline: string | null;
-  character: RoleArchetype | null;
+  character: RoleArchetype;
   /** Same derivation as RoleMatch.matchPercent, for the best-fit role. */
   characterMatchPercent: number;
   /** The subset of the best-fit role's keywords actually found in the profile text. */
@@ -264,6 +264,17 @@ export const ROLE_ARCHETYPES: RoleArchetype[] = [
   },
 ];
 
+// Shown when no archetype's keywords overlap with the profile text at all —
+// an honest "we don't have a read on this" result rather than a dead end.
+export const OTHER_ARCHETYPE: RoleArchetype = {
+  key: "other",
+  role: "Other / General",
+  tagline: "Doesn't clearly match any of the roles we track yet.",
+  personality:
+    "Your headline and about section didn't share enough language with the roles in our list to call a match. That's a gap in what we could read, not a verdict on you — adding more detail about what you actually do could sharpen this.",
+  keywords: [],
+};
+
 export function analyzeFit(profile: LinkedInProfile | null): FitAnalysis {
   const headline = profile?.headline?.trim() || null;
   const about = profile?.about ?? "";
@@ -280,7 +291,7 @@ export function analyzeFit(profile: LinkedInProfile | null): FitAnalysis {
     .sort((a, b) => b.matchedKeywords - a.matchedKeywords);
 
   const best = scored[0] ?? null;
-  const character = best?.archetype ?? null;
+  const character = best?.archetype ?? OTHER_ARCHETYPE;
   const characterMatchPercent = best?.matchPercent ?? 0;
   const characterMatchedKeywords = best?.matchedKeywordList ?? [];
 
