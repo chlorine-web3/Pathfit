@@ -9,6 +9,7 @@
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { useDirectVanaConnect } from "@opendatalabs/vana-sdk/react";
+import { track } from "@vercel/analytics";
 import { FIT_RESULT_KEY, analyzeFit, extractLinkedInProfile } from "@/lib/pathFit";
 
 async function fetchJson(input: string, init?: RequestInit) {
@@ -37,6 +38,9 @@ export default function ConnectFlow() {
     const profile = extractLinkedInProfile(state.result.data);
     const analysis = analyzeFit(profile);
     sessionStorage.setItem(FIT_RESULT_KEY, JSON.stringify({ analysis, analyzedAt: Date.now() }));
+    // Anonymous, aggregate-only: an event name and the matched role, no
+    // identifying info about the person or their profile content.
+    track("connect_completed", { role: analysis.character.role });
     router.push("/result");
   }, [state, router]);
 
@@ -91,7 +95,10 @@ export default function ConnectFlow() {
       <div style={{ display: "flex", alignItems: "center", gap: 20, flexWrap: "wrap" }}>
         <button
           type="button"
-          onClick={() => connect.start()}
+          onClick={() => {
+            track("connect_started");
+            connect.start();
+          }}
           disabled={isBusy}
           className="btn-primary"
         >
