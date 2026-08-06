@@ -1,14 +1,28 @@
-// Creates a Data Connection Request (DCR) the user can approve.
+// Creates a Data Connection Request (DCR) the user can approve. Gated behind
+// an ALTCHA proof-of-work check so the endpoint can't be trivially scripted.
 
 import { NextResponse } from "next/server";
 import { controller, appUrlConfig } from "@/config";
+import { altcha } from "@/lib/altcha";
 
-export async function POST() {
+export async function POST(request: Request) {
+  // altcha.middleware() (throwOnFailure defaults to true) returns a 403
+  // Response on a missing/invalid captcha solution, or a 200 Response
+  // wrapping the verification result once solved.
+  const altchaResponse = await altcha.middleware(request);
+  if (altchaResponse instanceof Response) {
+    if (altchaResponse.status !== 200) {
+      return altchaResponse;
+    }
+  } else if (!altchaResponse.verification?.verified) {
+    return NextResponse.json({ error: "Captcha verification failed. Please retry." }, { status: 403 });
+  }
+
   try {
-    const request = await controller.createAccessRequest({
+    const accessRequest = await controller.createAccessRequest({
       returnUrl: appUrlConfig,
     });
-    return NextResponse.json(request);
+    return NextResponse.json(accessRequest);
   } catch (err) {
     console.error("[POST /api/vana/request] request creation failed:", err);
     const message =

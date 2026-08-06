@@ -6,10 +6,12 @@
 // the result is handed off to the dedicated /result page instead of being
 // rendered inline here.
 
-import { useEffect } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useDirectVanaConnect } from "@opendatalabs/vana-sdk/react";
 import { track } from "@vercel/analytics";
+import "altcha";
+import type { AltchaWidgetElement } from "@/types/altcha-widget";
 import { FIT_RESULT_KEY, analyzeFit, extractLinkedInProfile } from "@/lib/pathFit";
 
 async function fetchJson(input: string, init?: RequestInit) {
@@ -23,8 +25,23 @@ async function fetchJson(input: string, init?: RequestInit) {
 
 export default function ConnectFlow() {
   const router = useRouter();
+  const widgetRef = useRef<AltchaWidgetElement | null>(null);
+  const altchaPayloadRef = useRef<string | null>(null);
+  const [verifying, setVerifying] = useState(false);
+  const [captchaError, setCaptchaError] = useState<string | null>(null);
+  // The widget manages its own internal DOM once its script registers the
+  // custom element, which never matches the server-rendered markup — so it's
+  // mounted client-only rather than fighting hydration for an invisible node.
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
+
   const connect = useDirectVanaConnect({
-    createRequest: () => fetchJson("/api/vana/request", { method: "POST" }),
+    createRequest: () =>
+      fetchJson("/api/vana/request", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ altcha: altchaPayloadRef.current }),
+      }),
     getStatus: (requestId) =>
       fetchJson(`/api/vana/status?requestId=${encodeURIComponent(requestId)}`),
     readResult: (requestId) =>
@@ -32,6 +49,25 @@ export default function ConnectFlow() {
   });
 
   const { state } = connect;
+
+  async function handleConnectClick() {
+    setCaptchaError(null);
+    setVerifying(true);
+    try {
+      const result = await widgetRef.current?.verify();
+      if (!result?.payload) {
+        setCaptchaError("Captcha verification failed. Please try again.");
+        return;
+      }
+      altchaPayloadRef.current = result.payload;
+      track("connect_started");
+      connect.start();
+    } catch {
+      setCaptchaError("Captcha verification failed. Please try again.");
+    } finally {
+      setVerifying(false);
+    }
+  }
 
   useEffect(() => {
     if (state.type !== "done") return;
@@ -61,6 +97,16 @@ export default function ConnectFlow() {
 
   return (
     <div>
+      {mounted && (
+        <altcha-widget
+          ref={widgetRef}
+          challenge="/api/altcha/challenge"
+          auto="off"
+          display="invisible"
+          style={{ display: "none" }}
+        />
+      )}
+
       <div className="field-row">
         <span className="label" style={{ marginBottom: 0 }}>Status</span>
         <span
@@ -95,14 +141,15 @@ export default function ConnectFlow() {
       <div style={{ display: "flex", alignItems: "center", gap: 20, flexWrap: "wrap" }}>
         <button
           type="button"
-          onClick={() => {
-            track("connect_started");
-            connect.start();
-          }}
-          disabled={isBusy}
+          onClick={handleConnectClick}
+          disabled={isBusy || verifying}
           className="btn-primary"
         >
-          {state.type === "creating" ? (
+          {verifying ? (
+            <>
+              <span className="spinner" /> Verifying...
+            </>
+          ) : state.type === "creating" ? (
             <>
               <span className="spinner" /> Creating session...
             </>
@@ -119,6 +166,14 @@ export default function ConnectFlow() {
           Never stored by this app.
         </p>
       </div>
+
+      {captchaError && (
+        <div className="card card-error" style={{ marginTop: 16 }}>
+          <p className="text-error" style={{ margin: 0 }}>
+            {captchaError}
+          </p>
+        </div>
+      )}
 
       {state.type === "error" && (
         <div className="card card-error" style={{ marginTop: 16 }}>
