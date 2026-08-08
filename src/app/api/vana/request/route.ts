@@ -4,8 +4,14 @@
 import { NextResponse } from "next/server";
 import { controller, appUrlConfig } from "@/config";
 import { altcha } from "@/lib/altcha";
+import { getClientIp, isRateLimited } from "@/lib/rateLimit";
 
 export async function POST(request: Request) {
+  const ip = getClientIp(request);
+  if (isRateLimited(`vana-request:${ip}`, 5)) {
+    return NextResponse.json({ error: "Too many requests. Please slow down and try again shortly." }, { status: 429 });
+  }
+
   // altcha.middleware() (throwOnFailure defaults to true) returns a 403
   // Response on a missing/invalid captcha solution, or a 200 Response
   // wrapping the verification result once solved.
