@@ -9,6 +9,7 @@
   "dependencies": {
     "@opendatalabs/vana-sdk": "^3.13.4",
     "@vercel/analytics": "^2.0.1",
+    "@vercel/speed-insights": "^2.0.0",
     "altcha": "^3.2.1",
     "altcha-lib": "^2.3.2",
     "next": "^15.0.0",
