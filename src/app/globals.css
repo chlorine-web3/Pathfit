@@ -171,6 +171,12 @@ h1, h2, h3, h4 {
   color: var(--color-muted);
 }
 
+/* ── standalone page wrapper (Explanation / Example result / How it works / Connect) ── */
+.page-wrap {
+  padding-top: calc(3 * var(--leading));
+  padding-bottom: calc(3 * var(--leading));
+}
+
 /* ── explanation (long-form, honest, no hype) ── */
 .explanation-section {
   padding: calc(5.5 * var(--leading)) 0 calc(2.5 * var(--leading));
