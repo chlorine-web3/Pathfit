@@ -16,7 +16,7 @@ const bodyFont = Lora({
 });
 
 export const metadata: Metadata = {
-  title: "PathFIt",
+  title: "Pathfit",
   description:
     "Analyze your LinkedIn profile to find how well you fit different roles — job recommendations that actually match your background.",
 };

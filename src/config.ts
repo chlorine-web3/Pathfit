@@ -39,7 +39,7 @@ export const controller = createDirectDataController({
   appPrivateKey: privateKey,
   app: {
     id: "path-fit",
-    name: "PathFIt",
+    name: "Pathfit",
     homepageUrl: appUrl,
   },
   source: "linkedin",
