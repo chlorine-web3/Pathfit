@@ -4,8 +4,21 @@ const NAV_LINKS = [
   { href: "/explanation", label: "Explanation", key: "explanation" },
   { href: "/example-result", label: "Example result", key: "example-result" },
   { href: "/how-it-works", label: "How it works", key: "how-it-works" },
-  { href: "/connect", label: "Connect", key: "connect" },
 ];
+
+function ConnectIcon() {
+  return (
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path
+        d="M9 15l6-6M10 6l1.5-1.5a4 4 0 0 1 5.7 5.7L15.7 11.7M14 18l-1.5 1.5a4 4 0 0 1-5.7-5.7L8.3 12.3"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
 
 export default function SiteNav({ active }: { active?: string }) {
   return (
@@ -18,6 +31,10 @@ export default function SiteNav({ active }: { active?: string }) {
           {link.label}
         </Link>
       ))}
+      <Link href="/connect" className="nav-cta" aria-current={active === "connect" ? "page" : undefined}>
+        <ConnectIcon />
+        Connect
+      </Link>
     </nav>
   );
 }
