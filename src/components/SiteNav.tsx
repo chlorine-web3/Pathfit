@@ -30,11 +30,10 @@ export default function SiteNav({ active }: { active?: string }) {
 
   // Fires the captcha + Vana request in the same click as the nav button
   // (so the approval popup isn't blocked as an unrequested auto-open), then
-  // takes the user to the homepage, where the connect box lives, to watch
-  // the live status.
+  // takes the user to /connect to watch the live status.
   function handleConnectClick() {
     startConnect();
-    router.push("/");
+    router.push("/connect");
   }
 
   return (

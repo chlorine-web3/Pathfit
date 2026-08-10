@@ -1,12 +1,11 @@
 import SiteNav from "@/components/SiteNav";
 import SiteFooter from "@/components/SiteFooter";
-import ConnectFlow from "@/components/ConnectFlow";
 import { DeskIllustration, ProfileCardIllustration, DotGrid } from "@/components/HeroIllustration";
 
 export default function Home() {
   return (
     <>
-      <SiteNav active="connect" />
+      <SiteNav />
       <section className="hero hero-illustrated">
         <div className="hero-illustration hero-illustration-left" aria-hidden="true">
           <DeskIllustration />
@@ -29,13 +28,9 @@ export default function Home() {
               roles it actually matches — not keyword stuffing, not flattery. A
               read grounded in what your profile already says about you.
             </p>
-            <div className="connect-box">
-              <ConnectFlow />
-            </div>
           </div>
         </div>
       </section>
-
       <SiteFooter />
     </>
   );
