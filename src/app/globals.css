@@ -102,58 +102,11 @@ h1, h2, h3, h4 {
   text-align: center;
 }
 
-.hero-illustrated {
-  position: relative;
-  overflow: hidden;
-}
-
 .hero-content {
   position: relative;
   z-index: 1;
   max-width: 640px;
   margin: 0 auto;
-}
-
-.hero-illustration {
-  position: absolute;
-  bottom: 110px;
-  pointer-events: none;
-  z-index: 0;
-}
-
-.hero-illustration-right {
-  right: clamp(8px, 3vw, 64px);
-}
-
-.hero-dots {
-  position: absolute;
-  top: calc(1.5 * var(--leading));
-  right: clamp(60px, 14vw, 220px);
-  pointer-events: none;
-  z-index: 0;
-}
-
-@media (max-width: 1320px) {
-  .hero-illustration {
-    transform: scale(0.8);
-    transform-origin: bottom;
-  }
-  .hero-illustration-right {
-    transform-origin: bottom right;
-  }
-}
-
-@media (max-width: 1080px) {
-  .hero-illustration-right {
-    transform: scale(0.6);
-  }
-}
-
-@media (max-width: 800px) {
-  .hero-illustration,
-  .hero-dots {
-    display: none;
-  }
 }
 
 .display {
@@ -240,34 +193,11 @@ h1, h2, h3, h4 {
 }
 
 /* ── explanation (long-form, honest, no hype) ── */
-.explanation-section {
-  padding: calc(5.5 * var(--leading)) 0 calc(2.5 * var(--leading));
-}
-
-.explanation-row {
-  display: flex;
-  align-items: flex-start;
-  gap: calc(1.5 * var(--leading));
-}
-
-.explanation-row p {
-  flex: 1;
-  min-width: 0;
+.explanation-text {
   max-width: var(--measure);
   font-size: 16px;
   line-height: var(--leading);
   color: var(--color-muted);
-}
-
-.explanation-row svg {
-  flex: none;
-  color: var(--color-accent);
-}
-
-@media (max-width: 640px) {
-  .explanation-row {
-    flex-direction: column-reverse;
-  }
 }
 
 /* ── numbered steps ── */
@@ -385,14 +315,18 @@ footer.site-footer {
 
 /* A touch darker/more muted than the plain accent — better grounded
    against the photo background than the brighter amber reads on its own. */
+/* Dark/near-black instead of the warm amber — reads as part of the
+   monochrome photo background rather than a foreign colored sticker. */
 .btn-hero {
-  background: #9c6d28;
-  border-color: #9c6d28;
-  box-shadow: 0 6px 20px rgba(32, 31, 29, 0.25);
+  background: var(--color-text);
+  border-color: var(--color-text);
+  color: #fdfbf6;
+  box-shadow: 0 6px 20px rgba(32, 31, 29, 0.3);
 }
 
 .btn-hero:hover:not(:disabled) {
-  background: #83591f;
+  background: #3a3835;
+  border-color: #3a3835;
 }
 
 .btn-primary:disabled {

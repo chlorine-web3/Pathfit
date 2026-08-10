@@ -1,20 +1,12 @@
 import Link from "next/link";
 import SiteNav from "@/components/SiteNav";
 import SiteFooter from "@/components/SiteFooter";
-import { ProfileCardIllustration, DotGrid } from "@/components/HeroIllustration";
 
 export default function Home() {
   return (
     <>
       <SiteNav />
-      <section className="hero hero-illustrated">
-        <div className="hero-illustration hero-illustration-right" aria-hidden="true">
-          <ProfileCardIllustration />
-        </div>
-        <div className="hero-dots" aria-hidden="true">
-          <DotGrid />
-        </div>
-
+      <section className="hero">
         <div className="wrap">
           <div className="hero-content">
             <h1 className="display">
