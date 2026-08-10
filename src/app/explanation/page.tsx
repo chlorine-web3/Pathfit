@@ -9,15 +9,6 @@ export default function ExplanationPage() {
       <main className="wrap page-wrap">
         <span className="kicker">Explanation</span>
         <div className="explanation-row">
-          <div className="explanation-photo">
-            <Image
-              src="/images/explanation-photo.jpg"
-              alt=""
-              fill
-              sizes="(max-width: 720px) 100vw, 260px"
-              style={{ objectFit: "cover" }}
-            />
-          </div>
           <p className="explanation-text">
             Pathfit connects to your LinkedIn profile through Vana Connect and
             reads two things: your headline, and your about section. That text
@@ -30,6 +21,15 @@ export default function ExplanationPage() {
             profile says and what a role actually asks for, and it tells you
             the result plainly, whether that result is flattering or not.
           </p>
+          <div className="explanation-photo">
+            <Image
+              src="/images/explanation-photo.jpg"
+              alt=""
+              fill
+              sizes="(max-width: 720px) 100vw, 260px"
+              style={{ objectFit: "cover" }}
+            />
+          </div>
         </div>
       </main>
       <SiteFooter />
