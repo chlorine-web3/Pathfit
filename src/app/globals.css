@@ -110,7 +110,7 @@ h1, h2, h3, h4 {
 
 /* ── hero ── */
 .hero {
-  padding: calc(4 * var(--leading)) 0 calc(2.5 * var(--leading));
+  padding: calc(2.5 * var(--leading)) 0 calc(1.25 * var(--leading));
   text-align: center;
 }
 
