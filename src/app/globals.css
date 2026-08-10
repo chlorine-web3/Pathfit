@@ -212,7 +212,6 @@ h1, h2, h3, h4 {
 
 /* ── homepage anchor sections (Explanation / Example result / How it works) ── */
 .home-section {
-  border-top: 1px solid var(--color-divider);
   scroll-margin-top: 16px;
 }
 
@@ -328,22 +327,6 @@ footer.site-footer {
   font-size: 13px;
   color: var(--color-muted);
   text-align: center;
-}
-
-.scroll-cue {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 6px;
-  padding: calc(0.5 * var(--leading)) 0 calc(0.75 * var(--leading));
-  color: var(--color-muted);
-  opacity: 0.55;
-}
-
-.scroll-cue-line {
-  width: 1px;
-  height: 22px;
-  background: currentColor;
 }
 
 /* ── shared components (used by ConnectFlow / result page) ── */

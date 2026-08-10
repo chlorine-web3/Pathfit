@@ -56,13 +56,6 @@ export default function Home() {
         </div>
       </section>
 
-      <span className="scroll-cue" aria-hidden="true">
-        <span className="scroll-cue-line" />
-        <svg width="14" height="8" viewBox="0 0 14 8" fill="none">
-          <path d="M1 1l6 5 6-5" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
-      </span>
-
       <section id="explanation" className="home-section">
         <div className="wrap page-wrap">
           <span className="kicker">Explanation</span>
