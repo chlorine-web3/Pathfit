@@ -5,7 +5,7 @@ import ConnectFlow from "@/components/ConnectFlow";
 export default function ConnectPage() {
   return (
     <>
-      <SiteNav active="connect" />
+      <SiteNav />
       <main className="wrap page-wrap">
         <div className="close-section" style={{ border: "none", padding: 0 }}>
           <h2>Connect once, and read the result.</h2>
