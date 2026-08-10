@@ -1,4 +1,8 @@
+"use client";
+
 import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useConnect } from "@/context/ConnectContext";
 
 const NAV_LINKS = [
   { href: "/explanation", label: "Explanation", key: "explanation" },
@@ -21,6 +25,17 @@ function ConnectIcon() {
 }
 
 export default function SiteNav({ active }: { active?: string }) {
+  const router = useRouter();
+  const { startConnect } = useConnect();
+
+  // Fires the captcha + Vana request in the same click as the nav button
+  // (so the approval popup isn't blocked as an unrequested auto-open), then
+  // takes the user to /connect to watch the live status.
+  function handleConnectClick() {
+    startConnect();
+    router.push("/connect");
+  }
+
   return (
     <nav className="site-nav">
       <Link href="/" className="nav-brand">
@@ -31,10 +46,15 @@ export default function SiteNav({ active }: { active?: string }) {
           {link.label}
         </Link>
       ))}
-      <Link href="/connect" className="nav-cta" aria-current={active === "connect" ? "page" : undefined}>
+      <button
+        type="button"
+        onClick={handleConnectClick}
+        className="nav-cta"
+        aria-current={active === "connect" ? "page" : undefined}
+      >
         <ConnectIcon />
         Connect
-      </Link>
+      </button>
     </nav>
   );
 }

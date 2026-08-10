@@ -4,18 +4,13 @@
 import { NextResponse } from "next/server";
 import { controller, appUrlConfig } from "@/config";
 import { altcha } from "@/lib/altcha";
-import { getClientIp, isBodyTooLarge, isRateLimited } from "@/lib/rateLimit";
+import { isBodyTooLarge } from "@/lib/requestGuards";
 
 const MAX_BODY_BYTES = 8 * 1024; // the body is just { altcha: "<base64 payload>" }
 
 export async function POST(request: Request) {
   if (isBodyTooLarge(request, MAX_BODY_BYTES)) {
     return NextResponse.json({ error: "Request body too large." }, { status: 413 });
-  }
-
-  const ip = getClientIp(request);
-  if (isRateLimited(`vana-request:${ip}`, 5)) {
-    return NextResponse.json({ error: "Too many requests. Please slow down and try again shortly." }, { status: 429 });
   }
 
   // altcha.middleware() (throwOnFailure defaults to true) returns a 403

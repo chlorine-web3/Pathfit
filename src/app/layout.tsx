@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Cormorant_Garamond, Lora } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
+import { ConnectProvider } from "@/context/ConnectContext";
 import "./globals.css";
 
 const headingFont = Cormorant_Garamond({
@@ -30,7 +31,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${headingFont.variable} ${bodyFont.variable}`}>
       <body>
-        {children}
+        <ConnectProvider>{children}</ConnectProvider>
         <Analytics />
         <SpeedInsights />
       </body>

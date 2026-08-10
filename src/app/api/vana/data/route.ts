@@ -3,15 +3,8 @@
 
 import { NextResponse } from "next/server";
 import { controller } from "@/config";
-import { getClientIp, isRateLimited } from "@/lib/rateLimit";
 
 export async function GET(request: Request) {
-  const ip = getClientIp(request);
-  // Tight limit — this is the endpoint that can trigger real escrow payment.
-  if (isRateLimited(`vana-data:${ip}`, 5)) {
-    return NextResponse.json({ error: "Too many requests. Please slow down and try again shortly." }, { status: 429 });
-  }
-
   const requestId = new URL(request.url).searchParams.get("requestId");
   if (!requestId) {
     return NextResponse.json({ error: "Missing requestId" }, { status: 400 });
