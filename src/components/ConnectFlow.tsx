@@ -65,7 +65,7 @@ export default function ConnectFlow() {
           ) : state.type === "error" ? (
             "Retry"
           ) : (
-            "Connect LinkedIn →"
+            "Connect LinkedIn"
           )}
         </button>
 

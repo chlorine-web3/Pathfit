@@ -50,7 +50,7 @@ export default function Home() {
                 padding: "16px 36px",
               }}
             >
-              Start Connect →
+              Start Connect
             </Link>
           </div>
         </div>
