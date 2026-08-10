@@ -29,23 +29,12 @@ export default function Home() {
               roles it actually matches — not keyword stuffing, not flattery. A
               read grounded in what your profile already says about you.
             </p>
+            <div className="connect-box">
+              <ConnectFlow />
+            </div>
           </div>
         </div>
       </section>
-
-      <div className="wrap">
-        <section className="close-section" style={{ borderTop: "none" }}>
-          <h2>Connect once, and read the result.</h2>
-          <p className="sub">
-            One button, one profile, about a minute. If the read tells you
-            your profile doesn&apos;t match the role you want, that&apos;s
-            worth knowing now.
-          </p>
-          <div className="connect-box">
-            <ConnectFlow />
-          </div>
-        </section>
-      </div>
 
       <SiteFooter />
     </>
