@@ -1,11 +1,12 @@
 import SiteNav from "@/components/SiteNav";
 import SiteFooter from "@/components/SiteFooter";
+import ConnectFlow from "@/components/ConnectFlow";
 import { DeskIllustration, ProfileCardIllustration, DotGrid } from "@/components/HeroIllustration";
 
 export default function Home() {
   return (
     <>
-      <SiteNav />
+      <SiteNav active="connect" />
       <section className="hero hero-illustrated">
         <div className="hero-illustration hero-illustration-left" aria-hidden="true">
           <DeskIllustration />
@@ -31,6 +32,21 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <div className="wrap">
+        <section className="close-section" style={{ borderTop: "none" }}>
+          <h2>Connect once, and read the result.</h2>
+          <p className="sub">
+            One button, one profile, about a minute. If the read tells you
+            your profile doesn&apos;t match the role you want, that&apos;s
+            worth knowing now.
+          </p>
+          <div className="connect-box">
+            <ConnectFlow />
+          </div>
+        </section>
+      </div>
+
       <SiteFooter />
     </>
   );
