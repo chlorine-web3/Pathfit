@@ -28,6 +28,14 @@ body {
   font-family: var(--font-body), Georgia, serif;
   color: var(--color-text);
   background-color: var(--color-bg);
+  /* A light cream wash over the photo keeps every page's text readable
+     regardless of which part of the image sits behind it, while still
+     leaving the photo clearly visible — not just a faint texture. */
+  background-image: linear-gradient(rgba(243, 242, 242, 0.78), rgba(243, 242, 242, 0.82)), url("/images/site-bg.jpg");
+  background-size: cover;
+  background-position: center top;
+  background-attachment: fixed;
+  background-repeat: no-repeat;
   min-height: 100vh;
 }
 
