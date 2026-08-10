@@ -29,8 +29,18 @@ export default function Home() {
               roles it actually matches — not keyword stuffing, not flattery. A
               read grounded in what your profile already says about you.
             </p>
-            <Link href="/connect" className="btn-primary" style={{ display: "inline-block", marginTop: "var(--leading)", textDecoration: "none" }}>
-              Start →
+            <Link
+              href="/connect"
+              className="btn-primary"
+              style={{
+                display: "inline-block",
+                marginTop: "var(--leading)",
+                textDecoration: "none",
+                fontSize: 18,
+                padding: "16px 36px",
+              }}
+            >
+              Start Connect →
             </Link>
           </div>
         </div>
