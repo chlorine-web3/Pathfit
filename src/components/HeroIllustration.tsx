@@ -8,113 +8,28 @@
 // same way every SaaS hero graphic shows one — not a claim about any real
 // visitor's result (those stay real, computed on /result).
 
+// Muted/grayed toward the photo's monochrome tones rather than a bright
+// saturated cream — reads as "belongs on this background" instead of a
+// separate colorful sticker on top of it.
 const PALETTE = {
-  arch: "#efe6d2",
-  vaseFill: "#f6f2e8",
-  vaseStroke: "#d9cdb4",
-  leaf: "#9aa47c",
-  leafStroke: "#7c8862",
   stem: "#8a7a5c",
-  book1: "#d9a15c",
-  book2: "#f5efe3",
-  book3: "#b7a48d",
-  book4: "#c98f6b",
-  band: "#faf6ec",
-  marble: "#f8f6f2",
-  marbleVein: "#cfc7ba",
-  surface: "#e3d8c2",
-  cardBg: "#fbf8f0",
-  cardBorder: "#e9ddc3",
-  blob: "#eee3cb",
-  iconTan: "#c7a877",
-  avatar: "#ddceb0",
-  bar: "#e3d5b6",
-  barLight: "#ecdfc4",
-  ringTrack: "#ecdfc4",
-  ringProgress: "#b6813a",
-  checkFill: "#c7a877",
+  book1: "#b3a48a",
+  cardBg: "#f7f5f0",
+  cardBorder: "#dcd5c8",
+  blob: "#d9d3c5",
+  iconTan: "#93816a",
+  avatar: "#c7bcac",
+  bar: "#d6cebd",
+  barLight: "#e2dcd0",
+  ringTrack: "#e2dcd0",
+  ringProgress: "#9c6d28",
+  checkFill: "#93816a",
 };
 
 let filterIdCounter = 0;
 function useFilterId(prefix: string) {
   filterIdCounter += 1;
   return `${prefix}-${filterIdCounter}`;
-}
-
-export function DeskIllustration({ size = 260 }: { size?: number }) {
-  const height = Math.round(size * (210 / 280));
-  const shadowId = useFilterId("desk-shadow");
-  return (
-    <svg width={size} height={height} viewBox="0 0 280 210" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <filter id={shadowId} x="-40%" y="-40%" width="180%" height="180%">
-          <feDropShadow dx="0" dy="5" stdDeviation="5" floodColor={PALETTE.stem} floodOpacity="0.18" />
-        </filter>
-      </defs>
-
-      {/* soft arch backdrop */}
-      <path d="M10 210V80a130 130 0 0 1 260 0v130Z" fill={PALETTE.arch} opacity="0.55" />
-      <circle cx="240" cy="46" r="2.5" fill={PALETTE.book1} opacity="0.5" />
-      <circle cx="258" cy="64" r="1.8" fill={PALETTE.book4} opacity="0.5" />
-
-      {/* surface */}
-      <rect x="0" y="196" width="280" height="14" fill={PALETTE.surface} opacity="0.5" />
-
-      <g filter={`url(#${shadowId})`}>
-        {/* books, leaning stack */}
-        <rect x="14" y="150" width="92" height="18" rx="3" transform="rotate(-2 14 150)" fill={PALETTE.book1} />
-        <rect x="16" y="132" width="86" height="18" rx="3" transform="rotate(1.5 16 132)" fill={PALETTE.book2} stroke={PALETTE.cardBorder} strokeWidth="1" />
-        <rect x="42" y="132" width="6" height="18" transform="rotate(1.5 16 132)" fill={PALETTE.band} />
-        <rect x="12" y="114" width="94" height="18" rx="3" transform="rotate(-1 12 114)" fill={PALETTE.book3} />
-        <rect x="66" y="114" width="6" height="18" transform="rotate(-1 12 114)" fill={PALETTE.band} />
-        <rect x="20" y="96" width="78" height="18" rx="3" transform="rotate(0.5 20 96)" fill={PALETTE.book4} />
-        <rect x="52" y="66" width="22" height="32" rx="2" fill={PALETTE.book2} stroke={PALETTE.cardBorder} strokeWidth="1" />
-
-        {/* marble bookend, right after the books */}
-        <path d="M112 168v-32a17 17 0 0 1 34 0v32Z" fill={PALETTE.marble} />
-        <path d="M117 148c4-3 8 2 12-1s7-4 11-2" stroke={PALETTE.marbleVein} strokeWidth="1" fill="none" opacity="0.7" />
-        <path d="M119 159c5-2 10 1 13-2" stroke={PALETTE.marbleVein} strokeWidth="1" fill="none" opacity="0.6" />
-
-        {/* vase, clear of the books/bookend */}
-        <path
-          d="M198 130v10c-12 8-18 20-18 34 0 15 10 26 22 26s22-11 22-26c0-14-6-26-18-34v-10Z"
-          fill={PALETTE.vaseFill}
-          stroke={PALETTE.vaseStroke}
-          strokeWidth="2"
-          strokeLinejoin="round"
-        />
-        <path d="M198 130h8" stroke={PALETTE.vaseStroke} strokeWidth="2" strokeLinecap="round" />
-        <ellipse cx="204" cy="196" rx="24" ry="4.5" fill={PALETTE.vaseFill} stroke={PALETTE.vaseStroke} strokeWidth="1.2" opacity="0.9" />
-
-        {/* plant, growing out of the vase */}
-        <path d="M202 132c-5-24 4-44-8-66" stroke={PALETTE.stem} strokeWidth="2" strokeLinecap="round" fill="none" />
-        <path d="M202 132c4-26-5-48 12-68" stroke={PALETTE.stem} strokeWidth="2" strokeLinecap="round" fill="none" />
-        <path d="M202 132c0-28 0-50 0-72" stroke={PALETTE.stem} strokeWidth="2" strokeLinecap="round" fill="none" />
-        {[
-          [193, 70, -18],
-          [185, 84, -30],
-          [178, 100, -12],
-          [214, 68, 18],
-          [222, 82, 30],
-          [230, 98, 14],
-          [202, 62, 0],
-          [202, 80, -6],
-        ].map(([cx, cy, rot], i) => (
-          <ellipse
-            key={i}
-            cx={cx}
-            cy={cy}
-            rx="7.5"
-            ry="3.4"
-            fill={PALETTE.leaf}
-            stroke={PALETTE.leafStroke}
-            strokeWidth="1"
-            transform={`rotate(${rot} ${cx} ${cy})`}
-          />
-        ))}
-      </g>
-    </svg>
-  );
 }
 
 export function ProfileCardIllustration({ size = 260 }: { size?: number }) {
