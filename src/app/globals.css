@@ -5,6 +5,10 @@
   margin: 0;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 :root {
   --color-bg: #f3f2f2;
   --color-surface: #eae9e9;
@@ -200,10 +204,16 @@ h1, h2, h3, h4 {
   color: var(--color-muted);
 }
 
-/* ── standalone page wrapper (Explanation / Example result / How it works / Connect) ── */
+/* ── standalone page wrapper (Connect / result) ── */
 .page-wrap {
   padding-top: calc(3 * var(--leading));
   padding-bottom: calc(3 * var(--leading));
+}
+
+/* ── homepage anchor sections (Explanation / Example result / How it works) ── */
+.home-section {
+  border-top: 1px solid var(--color-divider);
+  scroll-margin-top: 16px;
 }
 
 /* ── explanation (long-form, honest, no hype) ── */
@@ -325,7 +335,7 @@ footer.site-footer {
   flex-direction: column;
   align-items: center;
   gap: 6px;
-  margin-top: 10px;
+  padding: calc(0.5 * var(--leading)) 0 calc(0.75 * var(--leading));
   color: var(--color-muted);
   opacity: 0.55;
 }

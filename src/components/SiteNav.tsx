@@ -1,19 +1,19 @@
 import Link from "next/link";
 
 const NAV_LINKS = [
-  { href: "/explanation", label: "Explanation", key: "explanation" },
-  { href: "/example-result", label: "Example result", key: "example-result" },
-  { href: "/how-it-works", label: "How it works", key: "how-it-works" },
+  { href: "/#explanation", label: "Explanation" },
+  { href: "/#example-result", label: "Example result" },
+  { href: "/#how-it-works", label: "How it works" },
 ];
 
-export default function SiteNav({ active }: { active?: string }) {
+export default function SiteNav() {
   return (
     <nav className="site-nav">
       <Link href="/" className="nav-brand">
         Pathfit
       </Link>
       {NAV_LINKS.map((link) => (
-        <Link key={link.key} href={link.href} aria-current={active === link.key ? "page" : undefined}>
+        <Link key={link.href} href={link.href}>
           {link.label}
         </Link>
       ))}
