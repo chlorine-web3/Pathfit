@@ -44,7 +44,7 @@ export default function Home() {
               className="btn-primary btn-hero"
               style={{
                 display: "inline-block",
-                marginTop: "var(--leading)",
+                marginTop: "calc(var(--leading) * 0.65)",
                 textDecoration: "none",
                 fontSize: 18,
                 padding: "16px 36px",

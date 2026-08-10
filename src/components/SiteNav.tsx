@@ -10,6 +10,7 @@ export default function SiteNav() {
   return (
     <nav className="site-nav">
       <Link href="/" className="nav-brand">
+        <span className="nav-brand-mark" aria-hidden="true" />
         Pathfit
       </Link>
       {NAV_LINKS.map((link) => (
