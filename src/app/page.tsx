@@ -34,7 +34,7 @@ export default function Home() {
           </div>
         </div>
       </section>
-      <SiteFooter />
+      <SiteFooter scrollCue />
     </>
   );
 }
