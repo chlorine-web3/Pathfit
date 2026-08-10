@@ -128,7 +128,7 @@ h1, h2, h3, h4 {
 
 .hero-illustration {
   position: absolute;
-  bottom: 0;
+  bottom: 70px;
   pointer-events: none;
   z-index: 0;
 }
