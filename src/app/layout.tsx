@@ -17,10 +17,27 @@ const bodyFont = Lora({
   variable: "--font-body",
 });
 
+const siteUrl = (process.env.APP_URL ?? "https://path-fit-job.vercel.app").trim().replace(/\/+$/, "");
+const title = "Pathfit";
+const description =
+  "Analyze your LinkedIn profile to find how well you fit different roles — job recommendations that actually match your background.";
+
 export const metadata: Metadata = {
-  title: "Pathfit",
-  description:
-    "Analyze your LinkedIn profile to find how well you fit different roles — job recommendations that actually match your background.",
+  metadataBase: new URL(siteUrl),
+  title,
+  description,
+  openGraph: {
+    title,
+    description,
+    url: siteUrl,
+    siteName: "Pathfit",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title,
+    description,
+  },
 };
 
 export default function RootLayout({
