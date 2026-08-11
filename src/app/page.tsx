@@ -96,7 +96,7 @@ export default function Home() {
                   Keeps the numbers honest down to the last cent.
                 </p>
               </div>
-              <RoleCharacter archetypeKey="finance-accounting" />
+              <RoleCharacter archetypeKey="finance-accounting" label="Finance / Accounting" />
             </div>
             <p className="verdict">
               Careful, rule-following, and calm even when the books don&apos;t

@@ -257,45 +257,55 @@ function Compass() {
   );
 }
 
-const ARCHETYPE_VISUALS: Record<string, { color: string; Icon: () => React.ReactElement }> = {
-  "software-engineer": { color: "#3a8fc9", Icon: Laptop },
-  "data-analyst": { color: "#1f9e7a", Icon: BarChart },
-  "product-manager": { color: "#4aa8ff", Icon: Flag },
-  "project-manager": { color: "#6c7fd8", Icon: Clipboard },
-  "ui-ux-designer": { color: "#c9679b", Icon: PenTool },
-  "marketing-specialist": { color: "#e0a03a", Icon: Megaphone },
-  "sales-executive": { color: "#d9704f", Icon: Handshake },
-  "business-analyst": { color: "#2fae8f", Icon: Flowchart },
-  "hr-specialist": { color: "#7a6ad8", Icon: People },
-  "content-writer": { color: "#5a9bd8", Icon: Pen },
-  "finance-accounting": { color: "#3a8fc9", Icon: Calculator },
-  "customer-support": { color: "#1f9e7a", Icon: Headset },
-  "graphic-designer": { color: "#c2549c", Icon: Palette },
-  "operations-logistics": { color: "#a9762f", Icon: Package },
-  "it-support": { color: "#54677a", Icon: Server },
-  "quality-assurance": { color: "#2b9348", Icon: ShieldCheck },
-  "legal-compliance": { color: "#5c4d8f", Icon: Scale },
-  "teacher-trainer": { color: "#c99a2e", Icon: GraduationCap },
-  "administrative-staff": { color: "#6b8f71", Icon: Folder },
-  "public-relations": { color: "#b5533c", Icon: SpeechBubble },
-  "research-analyst": { color: "#3d7a91", Icon: MagnifyingGlass },
-  "management-consultant": { color: "#4b3f8f", Icon: Compass },
+// One shared accent color for every role, matching the rest of the
+// site's monochrome-plus-one-accent palette instead of a rainbow per role.
+const ROLE_ACCENT = "var(--color-accent)";
+
+const ARCHETYPE_ICONS: Record<string, () => React.ReactElement> = {
+  "software-engineer": Laptop,
+  "data-analyst": BarChart,
+  "product-manager": Flag,
+  "project-manager": Clipboard,
+  "ui-ux-designer": PenTool,
+  "marketing-specialist": Megaphone,
+  "sales-executive": Handshake,
+  "business-analyst": Flowchart,
+  "hr-specialist": People,
+  "content-writer": Pen,
+  "finance-accounting": Calculator,
+  "customer-support": Headset,
+  "graphic-designer": Palette,
+  "operations-logistics": Package,
+  "it-support": Server,
+  "quality-assurance": ShieldCheck,
+  "legal-compliance": Scale,
+  "teacher-trainer": GraduationCap,
+  "administrative-staff": Folder,
+  "public-relations": SpeechBubble,
+  "research-analyst": MagnifyingGlass,
+  "management-consultant": Compass,
 };
 
 export default function RoleCharacter({
   archetypeKey,
   size = 96,
+  label,
 }: {
   archetypeKey: string;
   size?: number;
+  label?: string;
 }) {
-  const visual = ARCHETYPE_VISUALS[archetypeKey] ?? { color: "#8a8a86", Icon: Briefcase };
-  const { color, Icon } = visual;
+  const Icon = ARCHETYPE_ICONS[archetypeKey] ?? Briefcase;
+  const title = label ? `${label} role icon` : undefined;
 
   return (
-    <div style={{ position: "relative", width: size, height: size, margin: "0 auto", flexShrink: 0 }}>
-      <Person color={color} size={size} />
-      <Badge color={color} size={size}>
+    <div
+      style={{ position: "relative", width: size, height: size, margin: "0 auto", flexShrink: 0 }}
+      title={title}
+      aria-label={title}
+    >
+      <Person color={ROLE_ACCENT} size={size} />
+      <Badge color={ROLE_ACCENT} size={size}>
         <Icon />
       </Badge>
     </div>

@@ -5,7 +5,7 @@ import MatchBar from "./MatchBar";
 export default function RoleCard({ match, delayMs }: { match: RoleMatch; delayMs?: number }) {
   return (
     <div className="role-card fade-in-up" style={delayMs ? { animationDelay: `${delayMs}ms` } : undefined}>
-      <RoleCharacter archetypeKey={match.key} size={56} />
+      <RoleCharacter archetypeKey={match.key} size={56} label={match.role} />
       <h4 className="role-card-title">{match.role}</h4>
       <p className="role-card-reason">{match.tagline}</p>
       <div className="role-card-match">

@@ -72,7 +72,7 @@ export default function ResultPage() {
 
         <section className="best-fit-card fade-in-up" aria-label="Your best-fit role">
           <div className="best-fit-head">
-            <RoleCharacter archetypeKey={analysis.character.key} size={88} />
+            <RoleCharacter archetypeKey={analysis.character.key} size={88} label={analysis.character.role} />
             <div className="best-fit-head-text">
               <div className="kicker">Best-fit role</div>
               <h2>{analysis.character.role}</h2>

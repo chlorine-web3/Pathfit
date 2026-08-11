@@ -169,11 +169,12 @@ h1, h2, h3, h4 {
 .readout {
   border: 1px solid var(--color-divider);
   border-radius: var(--radius-md);
-  padding: var(--leading) clamp(20px, 3vw, 32px);
+  padding: var(--leading) clamp(20px, 3vw, 32px) calc(1.5 * var(--leading));
   background: var(--color-surface);
   text-align: left;
   max-width: 640px;
   margin: calc(2 * var(--leading)) auto 0;
+  box-shadow: 0 10px 32px rgba(32, 31, 29, 0.1);
 }
 
 .readout .role-row {
