@@ -3,6 +3,8 @@ import Link from "next/link";
 import SiteNav from "@/components/SiteNav";
 import SiteFooter from "@/components/SiteFooter";
 import RoleCharacter from "@/components/RoleCharacter";
+import Reveal from "@/components/Reveal";
+import RevealWords from "@/components/RevealWords";
 
 const STEPS = [
   {
@@ -31,48 +33,54 @@ export default function Home() {
         <div className="wrap">
           <div className="hero-content">
             <h1 className="display">
-              <span className="line">How well do you fit</span>
-              <span className="line">your next role?</span>
+              <RevealWords text="How well do you fit" className="line" />
+              <RevealWords text="your next role?" className="line" delayMs={220} />
             </h1>
-            <p className="sub">
-              Pathfit reads your LinkedIn profile and tells you, plainly, which
-              roles it actually matches — not keyword stuffing, not flattery. A
-              read grounded in what your profile already says about you.
-            </p>
-            <Link
-              href="/connect"
-              className="btn-primary btn-hero"
-              style={{
-                display: "inline-block",
-                marginTop: "calc(var(--leading) * 0.65)",
-                textDecoration: "none",
-                fontSize: 18,
-                padding: "16px 36px",
-              }}
-            >
-              Start Connect
-            </Link>
+            <Reveal as="div" delayMs={520}>
+              <p className="sub">
+                Pathfit reads your LinkedIn profile and tells you, plainly, which
+                roles it actually matches — not keyword stuffing, not flattery. A
+                read grounded in what your profile already says about you.
+              </p>
+            </Reveal>
+            <Reveal as="div" delayMs={650}>
+              <Link
+                href="/connect"
+                className="btn-primary btn-hero"
+                style={{
+                  display: "inline-block",
+                  marginTop: "calc(var(--leading) * 0.65)",
+                  textDecoration: "none",
+                  fontSize: 18,
+                  padding: "16px 36px",
+                }}
+              >
+                Start Connect
+              </Link>
+            </Reveal>
           </div>
         </div>
       </section>
 
       <section id="explanation" className="home-section">
         <div className="wrap page-wrap">
-          <span className="kicker">Explanation</span>
+          <RevealWords text="Explanation" className="kicker" />
           <div className="side-photo-row">
-            <p className="explanation-text">
-              Pathfit connects to your LinkedIn profile through Vana Connect and
-              reads two things: your headline, and your about section. That text
-              is compared against the language real job postings use for a set
-              of common roles, and you get back whichever role your profile
-              currently matches best — along with a couple of others worth
-              considering. That is the entire mechanism. There is no résumé
-              parsing, no interview simulation, no AI writing a story about your
-              career. It is a keyword-grounded comparison between what your
-              profile says and what a role actually asks for, and it tells you
-              the result plainly, whether that result is flattering or not.
-            </p>
-            <div className="side-photo">
+            <Reveal as="div" delayMs={100}>
+              <p className="explanation-text">
+                Pathfit connects to your LinkedIn profile through Vana Connect and
+                reads two things: your headline, and your about section. That text
+                is compared against the language real job postings use for a set
+                of common roles, and you get back whichever role your profile
+                currently matches best — along with a couple of others worth
+                considering. That is the entire mechanism. There is no résumé
+                parsing, no interview simulation, no AI writing a story about your
+                career. It is a keyword-grounded comparison between what your
+                profile says and what a role actually asks for, and it tells you
+                the result plainly, whether that result is flattering or not.
+              </p>
+            </Reveal>
+            <Reveal as="div" className="side-photo" delayMs={220}>
               <Image
                 src="/images/explanation-photo.jpg"
                 alt=""
@@ -80,7 +88,7 @@ export default function Home() {
                 sizes="(max-width: 720px) 100vw, 260px"
                 style={{ objectFit: "cover" }}
               />
-            </div>
+            </Reveal>
           </div>
         </div>
       </section>
@@ -88,10 +96,10 @@ export default function Home() {
       <section id="example-result" className="home-section">
         <div className="wrap page-wrap">
           <div className="side-photo-row">
-            <div className="readout" style={{ margin: 0 }}>
+            <Reveal as="div" className="readout" delayMs={100} style={{ margin: 0 }}>
               <div className="role-row">
                 <div>
-                  <div className="kicker">Example result</div>
+                  <RevealWords text="Example result" className="kicker" delayMs={100} />
                   <h3>Finance / Accounting</h3>
                   <p className="personality">
                     Keeps the numbers honest down to the last cent.
@@ -111,8 +119,8 @@ export default function Home() {
                 <li>Business Analyst</li>
                 <li>Customer Support</li>
               </ul>
-            </div>
-            <div className="side-photo">
+            </Reveal>
+            <Reveal as="div" className="side-photo" delayMs={220}>
               <Image
                 src="/images/example-result-photo.webp"
                 alt=""
@@ -120,21 +128,21 @@ export default function Home() {
                 sizes="(max-width: 720px) 100vw, 260px"
                 style={{ objectFit: "cover" }}
               />
-            </div>
+            </Reveal>
           </div>
         </div>
       </section>
 
       <section id="how-it-works" className="home-section">
         <div className="wrap page-wrap">
-          <span className="kicker">How it works</span>
+          <RevealWords text="How it works" className="kicker" />
           <div className="steps">
             {STEPS.map((step) => (
-              <div key={step.n} className="step">
+              <Reveal as="div" key={step.n} className="step">
                 <div className="n">{step.n}</div>
                 <h3>{step.title}</h3>
                 <p>{step.desc}</p>
-              </div>
+              </Reveal>
             ))}
           </div>
         </div>
