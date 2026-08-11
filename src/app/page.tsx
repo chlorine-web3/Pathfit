@@ -59,7 +59,7 @@ export default function Home() {
       <section id="explanation" className="home-section">
         <div className="wrap page-wrap">
           <span className="kicker">Explanation</span>
-          <div className="explanation-row">
+          <div className="side-photo-row">
             <p className="explanation-text">
               Pathfit connects to your LinkedIn profile through Vana Connect and
               reads two things: your headline, and your about section. That text
@@ -72,7 +72,7 @@ export default function Home() {
               profile says and what a role actually asks for, and it tells you
               the result plainly, whether that result is flattering or not.
             </p>
-            <div className="explanation-photo">
+            <div className="side-photo">
               <Image
                 src="/images/explanation-photo.jpg"
                 alt=""
@@ -87,29 +87,40 @@ export default function Home() {
 
       <section id="example-result" className="home-section">
         <div className="wrap page-wrap">
-          <div className="readout" style={{ margin: 0 }}>
-            <div className="role-row">
-              <div>
-                <div className="kicker">Example result</div>
-                <h3>Finance / Accounting</h3>
-                <p className="personality">
-                  Keeps the numbers honest down to the last cent.
-                </p>
+          <div className="side-photo-row">
+            <div className="readout" style={{ margin: 0 }}>
+              <div className="role-row">
+                <div>
+                  <div className="kicker">Example result</div>
+                  <h3>Finance / Accounting</h3>
+                  <p className="personality">
+                    Keeps the numbers honest down to the last cent.
+                  </p>
+                </div>
+                <RoleCharacter archetypeKey="finance-accounting" label="Finance / Accounting" />
               </div>
-              <RoleCharacter archetypeKey="finance-accounting" label="Finance / Accounting" />
+              <p className="verdict">
+                Careful, rule-following, and calm even when the books don&apos;t
+                balance yet — matched from the accounting and financial-reporting
+                language already in your headline and about section.
+              </p>
+              <div className="label" style={{ marginTop: 14 }}>
+                Also worth considering
+              </div>
+              <ul className="terms-list">
+                <li>Business Analyst</li>
+                <li>Customer Support</li>
+              </ul>
             </div>
-            <p className="verdict">
-              Careful, rule-following, and calm even when the books don&apos;t
-              balance yet — matched from the accounting and financial-reporting
-              language already in your headline and about section.
-            </p>
-            <div className="label" style={{ marginTop: 14 }}>
-              Also worth considering
+            <div className="side-photo">
+              <Image
+                src="/images/example-result-photo.webp"
+                alt=""
+                fill
+                sizes="(max-width: 720px) 100vw, 260px"
+                style={{ objectFit: "cover" }}
+              />
             </div>
-            <ul className="terms-list">
-              <li>Business Analyst</li>
-              <li>Customer Support</li>
-            </ul>
           </div>
         </div>
       </section>
