@@ -131,7 +131,7 @@ h1, h2, h3, h4 {
   content: "";
   position: absolute;
   inset: 0;
-  background: radial-gradient(ellipse 60% 62% at 50% 38%, rgba(0, 0, 0, 0.4) 0%, rgba(0, 0, 0, 0.18) 45%, transparent 68%);
+  background: radial-gradient(ellipse 64% 70% at 50% 46%, rgba(0, 0, 0, 0.44) 0%, rgba(0, 0, 0, 0.26) 55%, transparent 82%);
   z-index: 0;
   pointer-events: none;
 }
@@ -157,9 +157,10 @@ h1, h2, h3, h4 {
 }
 
 .hero .sub {
-  font-size: 17px;
+  font-size: 18px;
   line-height: var(--leading);
-  color: rgba(253, 251, 246, 0.86);
+  color: #fdfbf6;
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.3);
   max-width: var(--measure);
   margin: var(--half) auto 0;
 }
