@@ -21,8 +21,11 @@ export const altcha = create({
     // counter, running a full `cost`-iteration PBKDF2 for each guess — total
     // work is roughly counter x cost, so these need to stay small or solving
     // takes forever (learned by testing: 50_000 x ~75_000 never finished).
-    cost: 1_000,
-    counter: randomInt(1_000, 2_000),
+    // Raised from cost 1_000 / counter 1_000-2_000 (~4x more PBKDF2 work
+    // overall) to raise the compute cost for scripted abuse while still
+    // solving in a couple seconds on ordinary hardware.
+    cost: 3_000,
+    counter: randomInt(2_000, 4_000),
     expiresAt: new Date(Date.now() + 5 * 60_000),
   }),
   deriveKey,
