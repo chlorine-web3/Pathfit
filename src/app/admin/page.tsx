@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { cookies } from "next/headers";
 import { ADMIN_SESSION_COOKIE, isAdminConfigured, isValidAdminSession } from "@/lib/adminAuth";
 import { getRecentConnectEvents, isConnectLogConfigured } from "@/lib/connectLog";
-import { loginAction, logoutAction } from "./actions";
+import { isConnectPaused } from "@/lib/sitePause";
+import { loginAction, logoutAction, setPausedAction } from "./actions";
 
 export const metadata: Metadata = {
   title: "Admin — Pathfit",
@@ -82,6 +83,7 @@ export default async function AdminPage({
 
   const configured = isConnectLogConfigured();
   const events = configured ? await getRecentConnectEvents(200) : [];
+  const paused = await isConnectPaused();
 
   const counts = new Map<string, number>();
   for (const event of events) {
@@ -102,6 +104,27 @@ export default async function AdminPage({
             Sign out
           </button>
         </form>
+      </div>
+
+      <div className={`card admin-pause-card${paused ? " admin-pause-card-active" : ""}`}>
+        <div className="admin-pause-row">
+          <div>
+            <span className={`admin-pause-badge${paused ? " admin-pause-badge-active" : ""}`}>
+              {paused ? "Paused" : "Active"}
+            </span>
+            <p className="admin-note" style={{ marginTop: 8 }}>
+              {paused
+                ? "New connect requests are being rejected right now."
+                : "The site is accepting new connect requests normally."}
+            </p>
+          </div>
+          <form action={setPausedAction}>
+            <input type="hidden" name="paused" value={paused ? "0" : "1"} />
+            <button type="submit" className={paused ? "btn-primary" : "btn-ghost"}>
+              {paused ? "Resume connects" : "Pause connects"}
+            </button>
+          </form>
+        </div>
       </div>
 
       {!configured && (

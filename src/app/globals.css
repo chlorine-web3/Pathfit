@@ -936,6 +936,40 @@ footer.site-footer {
   margin-top: var(--half);
 }
 
+.admin-pause-card {
+  margin-bottom: var(--leading);
+}
+
+.admin-pause-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--leading);
+  flex-wrap: wrap;
+}
+
+.admin-pause-badge {
+  display: inline-flex;
+  align-items: center;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(76, 122, 58, 0.12);
+  color: #4c7a3a;
+}
+
+.admin-pause-badge-active {
+  background: rgba(168, 66, 46, 0.12);
+  color: #a8422e;
+}
+
+.admin-pause-card-active {
+  border-color: #a8422e;
+}
+
 .admin-section {
   margin-top: calc(2 * var(--leading));
 }

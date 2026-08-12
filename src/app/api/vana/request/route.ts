@@ -5,12 +5,20 @@ import { NextResponse } from "next/server";
 import { controller, appUrlConfig } from "@/config";
 import { altcha } from "@/lib/altcha";
 import { getClientIp, isBodyTooLarge, isRateLimited } from "@/lib/requestGuards";
+import { isConnectPaused } from "@/lib/sitePause";
 
 const MAX_BODY_BYTES = 8 * 1024; // the body is just { altcha: "<base64 payload>" }
 const RATE_LIMIT = 3;
 const RATE_WINDOW_MS = 5 * 60_000;
 
 export async function POST(request: Request) {
+  if (await isConnectPaused()) {
+    return NextResponse.json(
+      { error: "Connections are temporarily paused. Please check back soon." },
+      { status: 503 },
+    );
+  }
+
   if (isBodyTooLarge(request, MAX_BODY_BYTES)) {
     return NextResponse.json({ error: "Request body too large." }, { status: 413 });
   }
