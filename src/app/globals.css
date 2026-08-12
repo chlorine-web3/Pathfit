@@ -980,3 +980,9 @@ footer.site-footer {
   border-bottom: 1px solid var(--color-divider);
   color: var(--color-text);
 }
+
+.admin-time-ago {
+  font-size: 12px;
+  color: var(--color-muted);
+  margin-top: 2px;
+}

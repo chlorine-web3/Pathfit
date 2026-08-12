@@ -34,6 +34,20 @@ function timeAgo(timestamp: number): string {
   return `${Math.floor(hours / 24)}d ago`;
 }
 
+// Fixed to WIB regardless of which region the serverless function runs in,
+// since the server's local timezone otherwise depends on Vercel's routing.
+function formatDateTime(timestamp: number): string {
+  const formatted = new Date(timestamp).toLocaleString("en-GB", {
+    day: "2-digit",
+    month: "short",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+    timeZone: "Asia/Jakarta",
+  });
+  return `${formatted} WIB`;
+}
+
 export default async function AdminPage({
   searchParams,
 }: {
@@ -132,7 +146,10 @@ export default async function AdminPage({
             <tbody>
               {events.map((event, i) => (
                 <tr key={i}>
-                  <td>{timeAgo(event.timestamp)}</td>
+                  <td>
+                    {formatDateTime(event.timestamp)}
+                    <div className="admin-time-ago">{timeAgo(event.timestamp)}</div>
+                  </td>
                   <td>
                     {countryFlag(event.country)} {countryName(event.country)}
                   </td>
