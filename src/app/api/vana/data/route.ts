@@ -4,6 +4,7 @@
 import { NextResponse } from "next/server";
 import { controller } from "@/config";
 import { logConnectEvent } from "@/lib/connectLog";
+import { lookupIpIntel } from "@/lib/ipIntel";
 import { extractLinkedInProfile } from "@/lib/pathFit";
 import { getClientIp } from "@/lib/requestGuards";
 import { isConnectPaused } from "@/lib/sitePause";
@@ -30,14 +31,24 @@ export async function GET(request: Request) {
     // Logged here rather than at request-creation time, since the name is
     // only known once the data actually comes back approved — a request
     // that's created but never approved has nothing worth logging anyway.
+    // The IP-intel lookup happens inside this same fire-and-forget wrapper
+    // so it can never add latency to the real user's response, but its
+    // result still gets stored permanently (computed once, not re-queried
+    // every time the admin dashboard loads).
     const rawCity = request.headers.get("x-vercel-ip-city");
     const profile = extractLinkedInProfile(result.data);
-    void logConnectEvent({
-      country: request.headers.get("x-vercel-ip-country"),
-      city: rawCity ? decodeURIComponent(rawCity) : null,
-      name: profile?.fullName ?? null,
-      ip: getClientIp(request),
-    });
+    const ip = getClientIp(request);
+    void (async () => {
+      const intel = await lookupIpIntel(ip);
+      await logConnectEvent({
+        country: request.headers.get("x-vercel-ip-country"),
+        city: rawCity ? decodeURIComponent(rawCity) : null,
+        name: profile?.fullName ?? null,
+        ip,
+        ipIsHosting: intel ? intel.isHosting : null,
+        ipIsp: intel?.isp ?? null,
+      });
+    })();
 
     return NextResponse.json(result);
   } catch (err) {

@@ -180,7 +180,11 @@ export default async function AdminPage({
                     {countryFlag(event.country)} {countryName(event.country)}
                   </td>
                   <td>{event.city ?? "—"}</td>
-                  <td className="mono admin-ip">{event.ip ?? "—"}</td>
+                  <td className="mono admin-ip">
+                    {event.ip ?? "—"}
+                    {event.ipIsp && <div className="admin-time-ago">{event.ipIsp}</div>}
+                    {event.ipIsHosting && <span className="admin-hosting-badge">Hosting/VPN</span>}
+                  </td>
                 </tr>
               ))}
             </tbody>

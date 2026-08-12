@@ -1025,3 +1025,15 @@ footer.site-footer {
   color: var(--color-text);
   white-space: nowrap;
 }
+
+.admin-hosting-badge {
+  display: block;
+  width: fit-content;
+  margin-top: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(168, 66, 46, 0.12);
+  color: #a8422e;
+}
