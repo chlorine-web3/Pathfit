@@ -1,10 +1,4 @@
-import { Redis } from "@upstash/redis";
-
-// Works with either naming convention Vercel's storage integrations use
-// (Vercel-managed KV vs. connecting an Upstash database directly).
-const url = process.env.KV_REST_API_URL ?? process.env.UPSTASH_REDIS_REST_URL;
-const token = process.env.KV_REST_API_TOKEN ?? process.env.UPSTASH_REDIS_REST_TOKEN;
-const redis = url && token ? new Redis({ url, token }) : null;
+import { redis, isRedisConfigured } from "@/lib/redis";
 
 const LOG_KEY = "pathfit:connect-events";
 const MAX_EVENTS = 1000;
@@ -17,7 +11,7 @@ export interface ConnectEvent {
 }
 
 export function isConnectLogConfigured(): boolean {
-  return redis !== null;
+  return isRedisConfigured();
 }
 
 // Fire-and-forget from the request route — a logging failure should never

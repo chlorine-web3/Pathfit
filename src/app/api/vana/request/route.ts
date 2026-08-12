@@ -15,7 +15,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Request body too large." }, { status: 413 });
   }
 
-  if (isRateLimited(`vana-request:${getClientIp(request)}`, RATE_LIMIT, RATE_WINDOW_MS)) {
+  if (await isRateLimited(`vana-request:${getClientIp(request)}`, RATE_LIMIT, RATE_WINDOW_MS)) {
     return NextResponse.json({ error: "Too many requests. Please slow down and try again shortly." }, { status: 429 });
   }
 

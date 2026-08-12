@@ -8,7 +8,7 @@ const RATE_LIMIT = 12;
 const RATE_WINDOW_MS = 5 * 60_000;
 
 export async function GET(request: Request) {
-  if (isRateLimited(`altcha-challenge:${getClientIp(request)}`, RATE_LIMIT, RATE_WINDOW_MS)) {
+  if (await isRateLimited(`altcha-challenge:${getClientIp(request)}`, RATE_LIMIT, RATE_WINDOW_MS)) {
     return NextResponse.json({ error: "Too many requests. Please slow down and try again shortly." }, { status: 429 });
   }
   return altcha.challengeHandler(request);
