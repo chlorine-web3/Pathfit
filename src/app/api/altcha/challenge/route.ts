@@ -4,7 +4,7 @@ import { NextResponse } from "next/server";
 import { altcha } from "@/lib/altcha";
 import { getClientIp, isRateLimited } from "@/lib/requestGuards";
 
-const RATE_LIMIT = 20;
+const RATE_LIMIT = 12;
 const RATE_WINDOW_MS = 5 * 60_000;
 
 export async function GET(request: Request) {

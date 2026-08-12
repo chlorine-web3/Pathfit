@@ -13,6 +13,7 @@ export interface ConnectEvent {
   timestamp: number;
   country: string | null;
   city: string | null;
+  name: string | null;
 }
 
 export function isConnectLogConfigured(): boolean {

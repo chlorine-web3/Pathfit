@@ -139,6 +139,7 @@ export default async function AdminPage({
             <thead>
               <tr>
                 <th>When</th>
+                <th>Name</th>
                 <th>Country</th>
                 <th>City</th>
               </tr>
@@ -150,6 +151,7 @@ export default async function AdminPage({
                     {formatDateTime(event.timestamp)}
                     <div className="admin-time-ago">{timeAgo(event.timestamp)}</div>
                   </td>
+                  <td>{event.name ?? "—"}</td>
                   <td>
                     {countryFlag(event.country)} {countryName(event.country)}
                   </td>

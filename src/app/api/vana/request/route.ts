@@ -4,11 +4,10 @@
 import { NextResponse } from "next/server";
 import { controller, appUrlConfig } from "@/config";
 import { altcha } from "@/lib/altcha";
-import { logConnectEvent } from "@/lib/connectLog";
 import { getClientIp, isBodyTooLarge, isRateLimited } from "@/lib/requestGuards";
 
 const MAX_BODY_BYTES = 8 * 1024; // the body is just { altcha: "<base64 payload>" }
-const RATE_LIMIT = 5;
+const RATE_LIMIT = 3;
 const RATE_WINDOW_MS = 5 * 60_000;
 
 export async function POST(request: Request) {
@@ -36,13 +35,6 @@ export async function POST(request: Request) {
     const accessRequest = await controller.createAccessRequest({
       returnUrl: appUrlConfig,
     });
-
-    const rawCity = request.headers.get("x-vercel-ip-city");
-    void logConnectEvent({
-      country: request.headers.get("x-vercel-ip-country"),
-      city: rawCity ? decodeURIComponent(rawCity) : null,
-    });
-
     return NextResponse.json(accessRequest);
   } catch (err) {
     console.error("[POST /api/vana/request] request creation failed:", err);
