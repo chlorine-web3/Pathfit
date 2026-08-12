@@ -5,6 +5,7 @@ import { NextResponse } from "next/server";
 import { controller } from "@/config";
 import { logConnectEvent } from "@/lib/connectLog";
 import { extractLinkedInProfile } from "@/lib/pathFit";
+import { getClientIp } from "@/lib/requestGuards";
 import { isConnectPaused } from "@/lib/sitePause";
 
 export async function GET(request: Request) {
@@ -35,6 +36,7 @@ export async function GET(request: Request) {
       country: request.headers.get("x-vercel-ip-country"),
       city: rawCity ? decodeURIComponent(rawCity) : null,
       name: profile?.fullName ?? null,
+      ip: getClientIp(request),
     });
 
     return NextResponse.json(result);

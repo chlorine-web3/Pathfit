@@ -8,6 +8,7 @@ export interface ConnectEvent {
   country: string | null;
   city: string | null;
   name: string | null;
+  ip: string | null;
 }
 
 export function isConnectLogConfigured(): boolean {

@@ -165,6 +165,7 @@ export default async function AdminPage({
                 <th>Name</th>
                 <th>Country</th>
                 <th>City</th>
+                <th>IP address</th>
               </tr>
             </thead>
             <tbody>
@@ -179,6 +180,7 @@ export default async function AdminPage({
                     {countryFlag(event.country)} {countryName(event.country)}
                   </td>
                   <td>{event.city ?? "—"}</td>
+                  <td className="mono admin-ip">{event.ip ?? "—"}</td>
                 </tr>
               ))}
             </tbody>
