@@ -5,11 +5,22 @@ import { NextResponse } from "next/server";
 import { controller } from "@/config";
 import { logConnectEvent } from "@/lib/connectLog";
 import { extractLinkedInProfile } from "@/lib/pathFit";
+import { isConnectPaused } from "@/lib/sitePause";
 
 export async function GET(request: Request) {
   const requestId = new URL(request.url).searchParams.get("requestId");
   if (!requestId) {
     return NextResponse.json({ error: "Missing requestId" }, { status: 400 });
+  }
+
+  // Blocks completion of requests created before the pause too — otherwise
+  // pausing only stops *new* requests while ones already in flight (created,
+  // then approved later) still finish reading data and settling payment.
+  if (await isConnectPaused()) {
+    return NextResponse.json(
+      { error: "Connections are temporarily paused. Please check back soon." },
+      { status: 503 },
+    );
   }
 
   try {
