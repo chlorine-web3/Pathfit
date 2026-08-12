@@ -9,10 +9,12 @@ const NAV_LINKS = [
 export default function SiteNav() {
   return (
     <nav className="site-nav">
-      <Link href="/" className="nav-brand">
-        <span className="nav-brand-mark" aria-hidden="true" />
-        Pathfit
-      </Link>
+      <div className="nav-brand">
+        <Link href="/admin" className="nav-brand-mark" aria-label="Admin" title="Admin" />
+        <Link href="/" className="nav-brand-label">
+          Pathfit
+        </Link>
+      </div>
       {NAV_LINKS.map((link) => (
         <Link key={link.href} href={link.href}>
           {link.label}

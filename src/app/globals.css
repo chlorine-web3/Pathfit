@@ -113,14 +113,19 @@ h1, h2, h3, h4 {
   display: inline-flex;
   align-items: center;
   gap: 8px;
+  margin-right: auto;
+}
+
+.nav-brand-label {
   font-family: var(--font-heading), Georgia, serif;
   font-weight: 600;
   font-size: 20px;
   line-height: 1;
-  margin-right: auto;
   color: var(--color-text);
+  text-decoration: none;
 }
 
+/* Doubles as the (unmarked, dev-only) entrance to /admin. */
 .nav-brand-mark {
   width: 7px;
   height: 7px;
@@ -878,4 +883,100 @@ footer.site-footer {
   .result-wrap {
     max-width: 100%;
   }
+}
+
+/* ── admin ── */
+.admin-wrap {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: calc(3 * var(--leading)) var(--edge);
+}
+
+.admin-title {
+  font-size: 32px;
+  font-weight: 400;
+  margin-top: 4px;
+}
+
+.admin-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--leading);
+  margin-bottom: calc(1.5 * var(--leading));
+}
+
+.admin-login-box {
+  max-width: 360px;
+  margin: calc(4 * var(--leading)) auto 0;
+  text-align: left;
+}
+
+.admin-login-form {
+  display: flex;
+  gap: 10px;
+  margin-top: var(--leading);
+}
+
+.admin-login-form input {
+  flex: 1;
+  min-width: 0;
+  font-family: var(--font-body), Georgia, serif;
+  font-size: 15px;
+  padding: 11px 14px;
+  border: 1px solid var(--color-divider);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+.admin-note {
+  font-size: 14px;
+  color: var(--color-muted);
+  margin-top: var(--half);
+}
+
+.admin-section {
+  margin-top: calc(2 * var(--leading));
+}
+
+.admin-country-list {
+  margin-top: var(--half);
+}
+
+.admin-country-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 15px;
+  padding: 8px 0;
+  border-top: 1px solid var(--color-divider);
+}
+
+.admin-count {
+  color: var(--color-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: var(--half);
+  font-size: 14px;
+}
+
+.admin-table th {
+  text-align: left;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--color-muted);
+  padding: 8px 10px 8px 0;
+  border-bottom: 1px solid var(--color-divider);
+}
+
+.admin-table td {
+  padding: 10px 10px 10px 0;
+  border-bottom: 1px solid var(--color-divider);
+  color: var(--color-text);
 }

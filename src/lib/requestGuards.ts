@@ -6,10 +6,13 @@ export function isBodyTooLarge(request: Request, maxBytes: number): boolean {
   return length > maxBytes;
 }
 
-export function getClientIp(request: Request): string {
-  const forwarded = request.headers.get("x-forwarded-for");
+// Accepts either a Request (API routes) or a plain Headers (server actions,
+// which don't get a Request object — only next/headers()'s read-only view).
+export function getClientIp(source: Request | Headers): string {
+  const headers = source instanceof Headers ? source : source.headers;
+  const forwarded = headers.get("x-forwarded-for");
   if (forwarded) return forwarded.split(",")[0]!.trim();
-  return request.headers.get("x-real-ip") ?? "unknown";
+  return headers.get("x-real-ip") ?? "unknown";
 }
 
 // In-memory sliding-window limiter, keyed per caller (e.g. IP). Resets on

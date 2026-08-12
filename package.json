@@ -8,6 +8,7 @@
   },
   "dependencies": {
     "@opendatalabs/vana-sdk": "^3.13.4",
+    "@upstash/redis": "^1.38.2",
     "@vercel/analytics": "^2.0.1",
     "@vercel/speed-insights": "^2.0.0",
     "altcha": "^3.2.1",
