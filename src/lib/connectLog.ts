@@ -11,6 +11,7 @@ export interface ConnectEvent {
   ip: string | null;
   ipIsHosting: boolean | null;
   ipIsp: string | null;
+  personalServerUrl: string | null;
 }
 
 export function isConnectLogConfigured(): boolean {

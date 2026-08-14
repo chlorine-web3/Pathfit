@@ -25,6 +25,16 @@ function countryFlag(code: string | null): string {
   return String.fromCodePoint(...points);
 }
 
+// Shows just the host in the table (the full URL is still the link target
+// and the hover title) — Personal Server URLs can otherwise run long.
+function personalServerHost(url: string): string {
+  try {
+    return new URL(url).host;
+  } catch {
+    return url;
+  }
+}
+
 function timeAgo(timestamp: number): string {
   const seconds = Math.floor((Date.now() - timestamp) / 1000);
   if (seconds < 60) return "just now";
@@ -166,6 +176,7 @@ export default async function AdminPage({
                 <th>Country</th>
                 <th>City</th>
                 <th>IP address</th>
+                <th>Personal Server</th>
               </tr>
             </thead>
             <tbody>
@@ -184,6 +195,15 @@ export default async function AdminPage({
                     {event.ip ?? "—"}
                     {event.ipIsp && <div className="admin-time-ago">{event.ipIsp}</div>}
                     {event.ipIsHosting && <span className="admin-hosting-badge">Hosting/VPN</span>}
+                  </td>
+                  <td className="mono">
+                    {event.personalServerUrl ? (
+                      <a href={event.personalServerUrl} target="_blank" rel="noopener noreferrer" title={event.personalServerUrl}>
+                        {personalServerHost(event.personalServerUrl)}
+                      </a>
+                    ) : (
+                      "—"
+                    )}
                   </td>
                 </tr>
               ))}

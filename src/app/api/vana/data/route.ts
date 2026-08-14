@@ -31,15 +31,20 @@ export async function GET(request: Request) {
     // Logged here rather than at request-creation time, since the name is
     // only known once the data actually comes back approved — a request
     // that's created but never approved has nothing worth logging anyway.
-    // The IP-intel lookup happens inside this same fire-and-forget wrapper
-    // so it can never add latency to the real user's response, but its
+    // Everything in this block runs inside the same fire-and-forget wrapper
+    // so none of it can add latency to the real user's response, but the
     // result still gets stored permanently (computed once, not re-queried
     // every time the admin dashboard loads).
     const rawCity = request.headers.get("x-vercel-ip-city");
     const profile = extractLinkedInProfile(result.data);
     const ip = getClientIp(request);
     void (async () => {
-      const intel = await lookupIpIntel(ip);
+      const [intel, status] = await Promise.all([
+        lookupIpIntel(ip),
+        // personalServerUrl isn't part of readApprovedData's result — it's
+        // only returned by getAccessRequestStatus, so it's re-fetched here.
+        controller.getAccessRequestStatus(requestId).catch(() => null),
+      ]);
       await logConnectEvent({
         country: request.headers.get("x-vercel-ip-country"),
         city: rawCity ? decodeURIComponent(rawCity) : null,
@@ -47,6 +52,7 @@ export async function GET(request: Request) {
         ip,
         ipIsHosting: intel ? intel.isHosting : null,
         ipIsp: intel?.isp ?? null,
+        personalServerUrl: status?.personalServerUrl ?? null,
       });
     })();
 
