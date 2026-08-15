@@ -2,6 +2,7 @@
 // required escrow payment automatically.
 
 import { NextResponse } from "next/server";
+import { waitUntil } from "@vercel/functions";
 import { controller } from "@/config";
 import { logConnectEvent } from "@/lib/connectLog";
 import { lookupIpIntel } from "@/lib/ipIntel";
@@ -31,30 +32,35 @@ export async function GET(request: Request) {
     // Logged here rather than at request-creation time, since the name is
     // only known once the data actually comes back approved — a request
     // that's created but never approved has nothing worth logging anyway.
-    // Everything in this block runs inside the same fire-and-forget wrapper
-    // so none of it can add latency to the real user's response, but the
-    // result still gets stored permanently (computed once, not re-queried
-    // every time the admin dashboard loads).
+    // This runs after the response below, so it must go through waitUntil()
+    // rather than a bare fire-and-forget call: Vercel can freeze/kill a
+    // serverless function's execution as soon as its response is sent,
+    // before any un-awaited background work actually finishes. A plain
+    // `void (async () => {...})()` here was silently dropping log entries
+    // for connects that had, in fact, succeeded — waitUntil() tells the
+    // platform to keep the invocation alive until this promise settles.
     const rawCity = request.headers.get("x-vercel-ip-city");
     const profile = extractLinkedInProfile(result.data);
     const ip = getClientIp(request);
-    void (async () => {
-      const [intel, status] = await Promise.all([
-        lookupIpIntel(ip),
-        // personalServerUrl isn't part of readApprovedData's result — it's
-        // only returned by getAccessRequestStatus, so it's re-fetched here.
-        controller.getAccessRequestStatus(requestId).catch(() => null),
-      ]);
-      await logConnectEvent({
-        country: request.headers.get("x-vercel-ip-country"),
-        city: rawCity ? decodeURIComponent(rawCity) : null,
-        name: profile?.fullName ?? null,
-        ip,
-        ipIsHosting: intel ? intel.isHosting : null,
-        ipIsp: intel?.isp ?? null,
-        personalServerUrl: status?.personalServerUrl ?? null,
-      });
-    })();
+    waitUntil(
+      (async () => {
+        const [intel, status] = await Promise.all([
+          lookupIpIntel(ip),
+          // personalServerUrl isn't part of readApprovedData's result — it's
+          // only returned by getAccessRequestStatus, so it's re-fetched here.
+          controller.getAccessRequestStatus(requestId).catch(() => null),
+        ]);
+        await logConnectEvent({
+          country: request.headers.get("x-vercel-ip-country"),
+          city: rawCity ? decodeURIComponent(rawCity) : null,
+          name: profile?.fullName ?? null,
+          ip,
+          ipIsHosting: intel ? intel.isHosting : null,
+          ipIsp: intel?.isp ?? null,
+          personalServerUrl: status?.personalServerUrl ?? null,
+        });
+      })(),
+    );
 
     return NextResponse.json(result);
   } catch (err) {
